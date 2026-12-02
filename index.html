@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>兔狲轻写 — 本机安全、极简无冗余的中文剧本与笔记编辑器</title>
+  <meta name="description" content="兔狲轻写是一款 100% 本机离线、去除无用繁冗功能的原生 macOS 剧本与笔记编辑器：稿件不离硬盘、8 槽位语音写戏、自动断句加标点、剧本/笔记双模式、一键导出 Word 与 PDF 正式稿。" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --paper: #FCFBF8;
+      --outline-bg: #F7F5F0;
+      --subtle: #F2EEE7;
+      --card: #FDFCFA;
+      --sidebar: #252423;
+      --ink: #2A2826;
+      --ink-2: #635B53;
+      --marker: #A89F94;
+      --accent: #9A4230;
+      --accent-hover: #833626;
+      --voice-live: #C63B2B;
+      --selection: #EDE0D6;
+      --border: #E3DDD3;
+      --border-soft: #ECE7DE;
+      --serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Text", "Helvetica Neue", sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, monospace;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(252, 251, 248, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 0.01em;
+    }
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      box-shadow: 0 2px 6px rgba(42, 40, 38, 0.10);
+    }
+    .version-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-2);
+      background: var(--subtle);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFDFB;
+      box-shadow: 0 4px 14px rgba(154, 66, 48, 0.18);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost {
+      background: var(--card);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--marker); background: var(--subtle); }
+    .nav .btn-primary { padding: 7px 14px; font-size: 13px; border-radius: 8px; }
+
+    /* Hero */
+    .hero {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 76px 24px 48px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--subtle);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      margin-bottom: 24px;
+    }
+    .hero-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .hero-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      margin: 0 auto 22px;
+      display: block;
+      box-shadow: 0 12px 30px rgba(42, 40, 38, 0.10), 0 1px 2px rgba(42, 40, 38, 0.06);
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(34px, 5.2vw, 52px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p.lead {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      font-size: 17px;
+      color: var(--ink-2);
+      line-height: 1.75;
+    }
+    .hero p.lead strong { color: var(--ink); font-weight: 600; }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .hero-actions .btn { padding: 12px 24px; font-size: 15px; }
+    .trust-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--marker);
+    }
+    .trust-row span::before {
+      content: "·";
+      margin-right: 18px;
+      color: var(--border);
+    }
+    .trust-row span:first-child::before { display: none; }
+
+    /* Interactive App Window Preview */
+    .showcase {
+      max-width: 1040px;
+      margin: 12px auto 72px;
+      padding: 0 24px;
+    }
+    .app-frame {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(42, 40, 38, 0.09), 0 2px 8px rgba(42, 40, 38, 0.04);
+    }
+    .app-titlebar {
+      height: 40px;
+      background: var(--outline-bg);
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .traffic { display: flex; gap: 7px; }
+    .traffic i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .traffic i:nth-child(1) { background: #E36B62; }
+    .traffic i:nth-child(2) { background: #E6B555; }
+    .traffic i:nth-child(3) { background: #64B86B; }
+    .titlebar-pills { display: flex; gap: 6px; align-items: center; }
+    .mini-chip {
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--subtle);
+      color: var(--ink-2);
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+    }
+    .mini-chip.active {
+      background: var(--selection);
+      color: var(--accent);
+      border-color: rgba(154, 66, 48, 0.25);
+      font-weight: 600;
+    }
+    .app-body {
+      display: grid;
+      grid-template-columns: 185px 1fr 205px;
+      min-height: 410px;
+    }
+    .pane-left {
+      background: var(--sidebar);
+      color: #D7D1C8;
+      padding: 16px 12px;
+      font-size: 13px;
+    }
+    .pane-left .pane-head {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: #8E877E;
+      padding: 0 8px 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .doc-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      transition: background 0.15s;
+    }
+    .doc-item:hover { background: rgba(255, 255, 255, 0.06); }
+    .doc-item.active { background: rgba(154, 66, 48, 0.28); color: #FFFBF6; font-weight: 500; }
+    .doc-tag {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.09);
+      color: #C7BEB3;
+    }
+
+    .pane-center {
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+    }
+    .editor-canvas {
+      flex: 1;
+      padding: 28px 46px 20px;
+      font-family: var(--serif);
+      font-size: 15.5px;
+      line-height: 1.85;
+    }
+    .script-scene {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .script-scene .scene-num {
+      position: absolute;
+      left: -30px;
+      top: 2px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--marker);
+    }
+    .script-scene .m { color: var(--accent); margin-right: 4px; }
+    .script-action { margin-bottom: 12px; }
+    .script-action .m { color: var(--marker); font-family: var(--mono); font-size: 12px; margin-right: 4px; }
+    .script-char {
+      text-align: center;
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    .script-char .m { color: var(--marker); font-family: var(--mono); font-size: 11px; }
+    .script-paren {
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 2px;
+    }
+    .script-dialogue {
+      text-align: center;
+      max-width: 78%;
+      margin: 0 auto 10px;
+    }
+    .script-dialogue .m { color: var(--marker); font-family: var(--mono); font-size: 11px; }
+    .live-voice-line {
+      background: rgba(154, 66, 48, 0.07);
+      border-radius: 6px;
+      padding: 3px 10px;
+      animation: fadeUp 0.25s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .note-canvas h3 {
+      font-family: var(--sans);
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .note-canvas p { margin-bottom: 12px; color: var(--ink); }
+
+    .voice-deck {
+      border-top: 1px solid var(--border-soft);
+      background: var(--outline-bg);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .slot-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 12px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .slot-btn:hover { border-color: var(--accent); }
+    .slot-btn.active {
+      background: var(--selection);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .slot-key {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--subtle);
+      color: var(--ink-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slot-btn.active .slot-key { background: var(--accent); color: #FFF; }
+    .deck-hint {
+      margin-left: auto;
+      font-size: 11.5px;
+      color: var(--voice-live);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--voice-live);
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(1.25); }
+    }
+
+    .pane-right {
+      background: var(--outline-bg);
+      border-left: 1px solid var(--border-soft);
+      padding: 14px 12px;
+      font-size: 12.5px;
+    }
+    .right-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 12px;
+    }
+    .right-tab {
+      text-align: center;
+      padding: 6px 0 8px;
+      color: var(--ink-2);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      font-size: 12.5px;
+    }
+    .right-tab.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+    .outline-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 8px;
+      border-radius: 7px;
+      margin-bottom: 4px;
+      gap: 6px;
+    }
+    .outline-row.selected { background: var(--selection); }
+    .outline-num { font-family: var(--mono); font-size: 11px; color: var(--accent); font-weight: 600; }
+    .outline-meta { font-size: 11px; color: var(--ink-2); font-family: var(--mono); }
+    .next-pill {
+      font-size: 10.5px;
+      color: var(--accent);
+      background: var(--selection);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 58px 24px;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 40px;
+    }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3.6vw, 34px);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--ink-2); font-size: 15.5px; }
+
+    /* Restraint / Privacy Manifesto */
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .manifesto-card {
+      background: var(--outline-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .manifesto-no {
+      font-size: 12.5px;
+      color: var(--marker);
+      text-decoration: line-through;
+      margin-bottom: 10px;
+    }
+    .manifesto-yes {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .manifesto-desc {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.7;
+    }
+
+    /* Feature Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      border-color: var(--border);
+      transform: translateY(-2px);
+    }
+    .card-kicker {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.7;
+    }
+
+    /* Syntax Strip */
+    .syntax-box {
+      background: var(--outline-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .syntax-box h3 {
+      font-family: var(--serif);
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .syntax-box p { font-size: 14.5px; color: var(--ink-2); margin-bottom: 16px; }
+    .syntax-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .syntax-item {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+    }
+    .syntax-item code {
+      font-family: var(--mono);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .syntax-item span { color: var(--ink-2); font-size: 12.5px; }
+
+    /* Download CTA */
+    .download-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 42px 32px;
+      text-align: center;
+      box-shadow: 0 12px 34px rgba(42, 40, 38, 0.05);
+    }
+    .download-panel h2 {
+      font-family: var(--serif);
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+    .download-panel p {
+      color: var(--ink-2);
+      max-width: 540px;
+      margin: 0 auto 24px;
+      font-size: 15px;
+    }
+    .dl-meta {
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: var(--marker);
+      font-family: var(--mono);
+    }
+
+    footer {
+      max-width: 1040px;
+      margin: 24px auto 0;
+      padding: 28px 24px 48px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--marker);
+    }
+    footer a:hover { color: var(--ink); }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .app-body { grid-template-columns: 1fr; }
+      .pane-left, .pane-right { display: none; }
+      .editor-canvas { padding: 22px 20px; }
+      .script-scene .scene-num { position: static; margin-right: 6px; }
+      .grid-3, .manifesto-grid { grid-template-columns: 1fr; }
+      .syntax-box { grid-template-columns: 1fr; padding: 24px; }
+      .syntax-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <img src="icon.png" alt="兔狲轻写" />
+        <span>兔狲轻写</span>
+        <span class="version-pill">v0.8.0</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#demo">交互演示</a>
+        <a href="#philosophy">本机与克制</a>
+        <a href="#features">核心亮点</a>
+        <a href="#syntax">极简语法</a>
+        <a href="#download">下载安装</a>
+      </nav>
+      <a class="btn btn-primary" href="./兔狲轻写-0.8.0-macOS.zip" download>下载 macOS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-icon" src="icon.png" alt="兔狲轻写应用图标" />
+      <div class="hero-badge">
+        <span class="dot"></span>
+        <span>100% 本机安全 · 零上传零登录 · 去除一切无用繁冗</span>
+      </div>
+      <h1>开口即成戏，<span>落笔无冗余</span>。</h1>
+      <p class="lead">
+        专为中文编剧打造的原生极简剧本与笔记编辑器。<strong>稿件只留在你的本机硬盘</strong>，不强制联网、不上传云端、不堆砌花哨菜单——把所有干扰砍掉，只保留最顺手的语音写戏、居中排版与一键交付。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./兔狲轻写-0.8.0-macOS.zip" download>免费下载 macOS 版 (v0.8.0)</a>
+        <a class="btn btn-ghost" href="#demo">体验交互预览</a>
+      </div>
+      <div class="trust-row">
+        <span>100% 本机离线安全</span>
+        <span>无账号 · 无云端 · 无广告</span>
+        <span>纯开放 .md 明文稿件</span>
+        <span>Apple Silicon &amp; Intel 原生</span>
+      </div>
+    </section>
+
+    <section class="showcase" id="demo">
+      <div class="app-frame">
+        <div class="app-titlebar">
+          <div class="traffic"><i></i><i></i><i></i></div>
+          <div id="winTitle">潮汐码头.md — 剧本模式</div>
+          <div class="titlebar-pills">
+            <button class="mini-chip active" id="modeScriptBtn" type="button">剧本模式</button>
+            <button class="mini-chip" id="modeNoteBtn" type="button">笔记模式</button>
+          </div>
+        </div>
+
+        <div class="app-body">
+          <aside class="pane-left">
+            <div class="pane-head"><span>文稿</span><span>+ 新建</span></div>
+            <div class="doc-item active" id="docScript">
+              <span>潮汐码头</span>
+              <span class="doc-tag">剧本</span>
+            </div>
+            <div class="doc-item" id="docNote">
+              <span>人物小传与灵感</span>
+              <span class="doc-tag">笔记</span>
+            </div>
+          </aside>
+
+          <div class="pane-center">
+            <div class="editor-canvas" id="scriptCanvas">
+              <div class="script-scene"><span class="scene-num">01</span><span class="m">!</span>内 码头闸室 - 夜</div>
+              <div class="script-action"><span class="m">+</span>暴雨敲打铁皮顶棚。阿青死死按住手摇闸门，陈默从积水中踉跄冲进门框。</div>
+              <div class="script-char"><span class="m">@</span>阿青</div>
+              <div class="script-paren">¥（喘息，紧盯水位表）</div>
+              <div class="script-dialogue"><span class="m">#</span> 潮水涨得太快了，再不落闸整层仓库都会被淹！</div>
+              <div id="liveDemoOutput"></div>
+            </div>
+
+            <div class="editor-canvas note-canvas" id="noteCanvas" style="display:none;">
+              <h3>人物小传与分集灵感</h3>
+              <p><strong>阿青</strong>：常年驻守老码头的水闸值班员，话少但判断极快。所有台词尽量克制，情绪通过动作和停顿传递。</p>
+              <p>笔记模式采用传统纯净写作界面，自动隐藏底部剧本格式栏与语音角色栏，适合整理大纲、田调资料与人物小传；随时可在底部一键切回剧本模式。</p>
+            </div>
+
+            <div class="voice-deck" id="voiceDeck">
+              <button class="slot-btn" data-slot="scene" type="button"><span class="slot-key">1</span>场景</button>
+              <button class="slot-btn" data-slot="action" type="button"><span class="slot-key">2</span>动作</button>
+              <button class="slot-btn active" data-slot="a" type="button"><span class="slot-key">A</span>阿青</button>
+              <button class="slot-btn" data-slot="b" type="button"><span class="slot-key">B</span>陈默</button>
+              <span class="deck-hint"><span class="pulse"></span>点击上方槽位，模拟语音落字</span>
+            </div>
+          </div>
+
+          <aside class="pane-right">
+            <div class="right-tabs">
+              <div class="right-tab" id="tabScenes">场次</div>
+              <div class="right-tab active" id="tabChars">人物</div>
+            </div>
+            <div id="outlineScenes" style="display:none;">
+              <div class="outline-row selected"><span><span class="outline-num">01</span> 内 码头闸室 - 夜</span></div>
+              <div class="outline-row"><span><span class="outline-num">02</span> 外 暴雨长堤 - 夜</span></div>
+              <div class="outline-row"><span><span class="outline-num">03</span> 内/外 调度走廊 - 深夜</span></div>
+            </div>
+            <div id="outlineChars">
+              <div class="outline-row selected">
+                <span>阿青</span>
+                <span><span class="outline-meta">共 3 场</span> <span class="next-pill" id="jumpAq">下一场</span></span>
+              </div>
+              <div class="outline-row">
+                <span>陈默</span>
+                <span><span class="outline-meta">共 2 场</span> <span class="next-pill" id="jumpCm">下一场</span></span>
+              </div>
+              <div id="jumpStatus" style="margin-top:10px;padding:6px 8px;font-size:11px;color:var(--ink-2);background:var(--subtle);border-radius:6px;">
+                点击「下一场」可按出场顺序循环跳转定位
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="philosophy" style="padding-bottom: 16px;">
+      <div class="section-head">
+        <h2>克制，是写作者最好的护城河</h2>
+        <p>做减法比做加法难得多。我们主动砍掉了传统软件里最打断心流的三样东西。</p>
+      </div>
+      <div class="manifesto-grid">
+        <div class="manifesto-card">
+          <div class="manifesto-no">强制注册登录 · 剧本上传第三方服务器</div>
+          <div class="manifesto-yes">100% 本机安全，剧本不离硬盘</div>
+          <div class="manifesto-desc">未发表的剧本是创作者最核心的资产。兔狲轻写无需账号、不建云库、不偷偷上传，拔掉网线也能完整写作与导出。</div>
+        </div>
+        <div class="manifesto-card">
+          <div class="manifesto-no">层层嵌套菜单 · 弹窗营销 · 繁冗面板</div>
+          <div class="manifesto-yes">去除无用繁冗，打开就是白纸</div>
+          <div class="manifesto-desc">没有花哨插件市场，没有无关的排版按钮，也没有频繁弹出的会员提示。界面干净克制，让你只面对故事本身。</div>
+        </div>
+        <div class="manifesto-card">
+          <div class="manifesto-no">专有封闭格式 · 导出收费 · 平台锁死</div>
+          <div class="manifesto-yes">纯开放明文，完全归你掌控</div>
+          <div class="manifesto-desc">每一份文稿都是标准 <code>.md</code> 文本文件，放在你指定的本地目录。随时可用任意工具打开、备份或版本管理。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head">
+        <h2>留下的，全都是编剧真正高频的功能</h2>
+        <p>砍掉多余装饰后，把最常用的六个写作动作打磨到指尖即达。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-kicker">01 · LOCAL &amp; PRIVATE</div>
+          <h3>绝对本机安全，断网照常写</h3>
+          <p>纯本地文件读写、零云端依赖、零数据追踪。所有剧本与笔记以明文 <code>.md</code> 存在你的文件夹，不怕泄密，也不怕服务停运。</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">02 · VOICE WRITING</div>
+          <h3>点头像，开口即写剧本</h3>
+          <p>底部常驻 8 槽位快捷栏（<code>1</code> 场景、<code>2</code> 动作、<code>A–F</code> 角色），轻点头像或单键直接进入语音写作，光标在哪就从哪落字。</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">03 · SMART PUNCTUATION</div>
+          <h3>停顿分句、智能标点与识人</h3>
+          <p>优先端侧神经网络识别，按自然停顿自动断句并补全「，。？！」，切格式自动为前句封口；预设角色同音纠偏，场景首词规范为内 / 外 / 内/外。</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">04 · DUAL MODE</div>
+          <h3>剧本 / 笔记双模式随心切</h3>
+          <p>新建文稿可选纯净「笔记模式」或「剧本模式」。写大纲与小传回归传统洁净纸面，写剧本一键切回兔狲格式，按文件自动记忆。</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">05 · TYPOGRAPHY &amp; CAST</div>
+          <h3>居中排版与人物分场统计</h3>
+          <p>人物、台词与括号指示自动居中对称排版；右侧人物栏实时统计每人「共多少场」，点一下「下一场」循环定位。</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">06 · CLEAN DELIVERY</div>
+          <h3>原生轻快，一键交付正式稿</h3>
+          <p>纯 Swift 原生构建，2 键快捷键（⌘R / ⌘\ / ⌘[ / ⌘] / ⌘E）配悬停提示；一键导出自动过滤备注的标准 Word（.docx）与 PDF。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="syntax">
+      <div class="syntax-box">
+        <div>
+          <h3>极简 6 符号，记住 30 秒写完一整季</h3>
+          <p>兔狲轻写采用可读性极高的纯文本剧本标记，不锁死专有格式，任何文本编辑器都能打开，却在写作视图里呈现纸质剧本般的呼吸感。</p>
+          <a class="btn btn-ghost" href="#download">获取 v0.8.0 开始试用</a>
+        </div>
+        <div class="syntax-list">
+          <div class="syntax-item"><code>! 内 客厅 - 日</code><span>场景行（内/外/内/外）</span></div>
+          <div class="syntax-item"><code>+ 推门而入。</code><span>动作描写</span></div>
+          <div class="syntax-item"><code>@阿青</code><span>居中人物名</span></div>
+          <div class="syntax-item"><code># 别回头。</code><span>居中台词</span></div>
+          <div class="syntax-item"><code>¥（轻声）</code><span>台词括号指示</span></div>
+          <div class="syntax-item"><code>// 待改节奏</code><span>导出自动剔除备注</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="download-panel">
+        <h2>下载兔狲轻写 v0.8.0</h2>
+        <p>100% 本机运行、免登录免配置，开箱即用。iOS / iPadOS 伴侣版同步演进中。</p>
+        <a class="btn btn-primary" href="./兔狲轻写-0.8.0-macOS.zip" download>立即下载 macOS 通用版 (v0.8.0)</a>
+        <div class="dl-meta">v0.8.0 (Build 8) · macOS 13.0+ · Apple Silicon &amp; Intel Universal</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 兔狲轻写 TusunWriter · 本机安全、极简克制的中文剧本写作工具</span>
+    <a href="https://github.com/foxmuldery/tusun-writer-releases" target="_blank" rel="noopener">版本发布与更新日志</a>
+  </footer>
+
+  <script>
+    const modeScriptBtn = document.getElementById('modeScriptBtn');
+    const modeNoteBtn = document.getElementById('modeNoteBtn');
+    const docScript = document.getElementById('docScript');
+    const docNote = document.getElementById('docNote');
+    const scriptCanvas = document.getElementById('scriptCanvas');
+    const noteCanvas = document.getElementById('noteCanvas');
+    const voiceDeck = document.getElementById('voiceDeck');
+    const winTitle = document.getElementById('winTitle');
+
+    function setMode(mode) {
+      const isNote = mode === 'note';
+      modeScriptBtn.classList.toggle('active', !isNote);
+      modeNoteBtn.classList.toggle('active', isNote);
+      docScript.classList.toggle('active', !isNote);
+      docNote.classList.toggle('active', isNote);
+      scriptCanvas.style.display = isNote ? 'none' : 'block';
+      noteCanvas.style.display = isNote ? 'block' : 'none';
+      voiceDeck.style.display = isNote ? 'none' : 'flex';
+      winTitle.textContent = isNote ? '人物小传与灵感.md — 笔记模式' : '潮汐码头.md — 剧本模式';
+    }
+    modeScriptBtn.onclick = docScript.onclick = () => setMode('script');
+    modeNoteBtn.onclick = docNote.onclick = () => setMode('note');
+
+    const demoSnippets = {
+      scene: '<div class="script-scene live-voice-line"><span class="m">!</span>外 暴雨长堤 - 夜</div>',
+      action: '<div class="script-action live-voice-line"><span class="m">+</span>手电光柱扫过江面，阿青猛地拉住陈默的衣袖。</div>',
+      a: '<div class="live-voice-line"><div class="script-char"><span class="m">@</span>阿青</div><div class="script-dialogue"><span class="m">#</span> 你听见闸门下面的声音了吗？</div></div>',
+      b: '<div class="live-voice-line"><div class="script-char"><span class="m">@</span>陈默</div><div class="script-dialogue"><span class="m">#</span> 别管声音了，先跟我撤到高处！</div></div>'
+    };
+    const liveOut = document.getElementById('liveDemoOutput');
+    document.querySelectorAll('.slot-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        liveOut.innerHTML = demoSnippets[btn.dataset.slot] || '';
+      });
+    });
+
+    const tabScenes = document.getElementById('tabScenes');
+    const tabChars = document.getElementById('tabChars');
+    const outlineScenes = document.getElementById('outlineScenes');
+    const outlineChars = document.getElementById('outlineChars');
+    tabScenes.onclick = () => {
+      tabScenes.classList.add('active'); tabChars.classList.remove('active');
+      outlineScenes.style.display = 'block'; outlineChars.style.display = 'none';
+    };
+    tabChars.onclick = () => {
+      tabChars.classList.add('active'); tabScenes.classList.remove('active');
+      outlineChars.style.display = 'block'; outlineScenes.style.display = 'none';
+    };
+
+    const jumpStatus = document.getElementById('jumpStatus');
+    let aqIdx = 0, cmIdx = 0;
+    const aqScenes = ['第 01 场（码头闸室）', '第 02 场（暴雨长堤）', '第 03 场（调度走廊）'];
+    const cmScenes = ['第 01 场（码头闸室）', '第 03 场（调度走廊）'];
+    document.getElementById('jumpAq').onclick = () => {
+      jumpStatus.textContent = '已定位到「阿青」→ ' + aqScenes[aqIdx % aqScenes.length];
+      aqIdx++;
+    };
+    document.getElementById('jumpCm').onclick = () => {
+      jumpStatus.textContent = '已定位到「陈默」→ ' + cmScenes[cmIdx % cmScenes.length];
+      cmIdx++;
+    };
+  </script>
+</body>
+</html>
