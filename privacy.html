@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隐私政策 — 兔狲轻写</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --paper: #FCFBF8;
+      --card: #FDFCFA;
+      --ink: #2A2826;
+      --ink-2: #635B53;
+      --accent: #9A4230;
+      --border: #ECE7DE;
+      --serif: "Songti SC", "STSong", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.8;
+      padding: 48px 24px 72px;
+    }
+    main { max-width: 720px; margin: 0 auto; }
+    .back {
+      display: inline-block;
+      font-size: 13.5px;
+      color: var(--accent);
+      text-decoration: none;
+      margin-bottom: 24px;
+    }
+    h1 { font-family: var(--serif); font-size: 32px; margin-bottom: 8px; }
+    .updated { font-size: 13px; color: var(--ink-2); margin-bottom: 32px; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+    }
+    h2 { font-size: 17px; margin-bottom: 10px; color: var(--ink); }
+    p, li { font-size: 14.5px; color: var(--ink-2); }
+    ul { padding-left: 20px; margin-top: 6px; }
+    li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="./index.html">← 返回兔狲轻写官网</a>
+    <h1>兔狲轻写隐私政策</h1>
+    <div class="updated">生效日期：2026 年 12 月 2 日 · 适用平台：macOS / iOS / iPadOS</div>
+
+    <section>
+      <h2>1. 核心承诺：100% 本机离线，零数据收集</h2>
+      <p>《兔狲轻写》（TusunWriter）是一款本地优先的剧本与笔记写作工具。我们不设立账号体系，不运营第三方云端文稿服务器，也不收集、上传、分析或出售你的任何个人身份信息或创作稿件。</p>
+    </section>
+
+    <section>
+      <h2>2. 文稿存储位置</h2>
+      <p>你创建和编辑的所有剧本、笔记、角色预设与导出文件（Markdown、Word、PDF）均仅保存在你自己的设备本地目录（或由你主动选择同步的系统 iCloud Drive 文件夹）中，应用开发者无法访问你的任何稿件。</p>
+    </section>
+
+    <section>
+      <h2>3. 系统权限说明</h2>
+      <ul>
+        <li><strong>麦克风与语音识别权限</strong>：仅在你主动开启「语音写作模式」时调用，优先使用 Apple 设备端侧语音识别，将你的口述实时转为正文文本；应用本身不录制、不留存也不上传任何音频文件。</li>
+        <li><strong>照片访问权限（可选）</strong>：仅在你主动为预设角色设置自定义头像时读取所选图片，头像仅保存在本机应用偏好设置中。</li>
+        <li><strong>本机偏好设置（UserDefaults）</strong>：仅用于保存你的角色槽位预设、文稿模式记忆及是否已阅读启动引导，不用于跨应用追踪。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. 在线版本检测（仅 macOS 桌面版）</h2>
+      <p>macOS 桌面版在你手动点击「检查更新」时，仅向公开版本清单地址发起一次只读请求以比对最新版本号，不携带任何设备标识符或稿件数据。</p>
+    </section>
+
+    <section>
+      <h2>5. 联系与支持</h2>
+      <p>如对本隐私政策或软件使用有任何疑问，请通过公开项目页面（GitHub 仓库 <code>foxmuldery/tusun-writer-releases</code>）提交反馈，或返回 <a href="./index.html" style="color:var(--accent);">兔狲轻写官网</a> 获取最新版本说明。</p>
+    </section>
+  </main>
+</body>
+</html>
