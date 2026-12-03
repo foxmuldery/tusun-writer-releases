@@ -510,6 +510,40 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
     }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .channel-bar {
+      margin-top: 22px;
+      padding: 18px 22px;
+      border-radius: var(--radius);
+      background: var(--outline-bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      text-align: left;
+      margin-top: 24px;
+    }
+    .dl-card {
+      background: var(--outline-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
     .card {
       background: var(--card);
       border: 1px solid var(--border-soft);
@@ -629,7 +663,7 @@
       .pane-left, .pane-right { display: none; }
       .editor-canvas { padding: 22px 20px; }
       .script-scene .scene-num { position: static; margin-right: 6px; }
-      .grid-3, .manifesto-grid { grid-template-columns: 1fr; }
+      .grid-3, .grid-2, .dl-grid, .manifesto-grid { grid-template-columns: 1fr; }
       .syntax-box { grid-template-columns: 1fr; padding: 24px; }
       .syntax-list { grid-template-columns: 1fr; }
     }
@@ -645,12 +679,13 @@
       </a>
       <nav class="nav-links">
         <a href="#demo">交互演示</a>
-        <a href="#philosophy">本机与克制</a>
         <a href="#features">核心亮点</a>
+        <a href="#mobile">iOS / iPad 版</a>
         <a href="#syntax">极简语法</a>
         <a href="#download">下载安装</a>
+        <a href="https://t.me/foxlaoytool" target="_blank" rel="noopener">发布频道</a>
       </nav>
-      <a class="btn btn-primary" href="./兔狲轻写-0.8.1-macOS.zip" download>下载 macOS</a>
+      <a class="btn btn-primary" href="#download">下载 Mac / iOS</a>
     </div>
   </header>
 
@@ -659,21 +694,21 @@
       <img class="hero-icon" src="icon.png" alt="兔狲轻写应用图标" />
       <div class="hero-badge">
         <span class="dot"></span>
-        <span>100% 本机安全 · 零上传零登录 · 去除一切无用繁冗</span>
+        <span>macOS · iPhone · iPad 全端原生 · 100% 本机安全 · 零登录不上传</span>
       </div>
       <h1>开口即成戏，<span>落笔无冗余</span>。</h1>
       <p class="lead">
-        专为中文编剧打造的原生极简剧本与笔记编辑器。<strong>稿件只留在你的本机硬盘</strong>，不强制联网、不上传云端、不堆砌花哨菜单——把所有干扰砍掉，只保留最顺手的语音写戏、居中排版与一键交付。
+        专为中文编剧打造的原生极简剧本与笔记编辑器。<strong>支持 macOS 桌面端与 iOS / iPadOS 伴侣版</strong>，稿件以标准 <code>.md</code> 明文保存在本机或你的个人 iCloud，不强制联网、不堆砌花哨菜单——只保留最顺手的语音写戏、大屏双页沉浸写作与一键交付。
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="./兔狲轻写-0.8.1-macOS.zip" download>免费下载 macOS 版 (v0.8.1)</a>
-        <a class="btn btn-ghost" href="#demo">体验交互预览</a>
+        <a class="btn btn-primary" href="./兔狲轻写-0.8.1-macOS.zip" download>下载 macOS 版 (v0.8.1)</a>
+        <a class="btn btn-ghost" href="#mobile">查看 iOS / iPad 版（TestFlight）</a>
       </div>
       <div class="trust-row">
-        <span>100% 本机离线安全</span>
-        <span>无账号 · 无云端 · 无广告</span>
-        <span>纯开放 .md 明文稿件</span>
-        <span>Apple Silicon &amp; Intel 原生</span>
+        <span>macOS · iPhone · iPad 全端原生</span>
+        <span>无账号 · 无云端服务器 · 无广告</span>
+        <span>标准 .md 明文 · iCloud 互通</span>
+        <span>Apple Silicon &amp; Intel 通用</span>
       </div>
     </section>
 
@@ -835,25 +870,70 @@
       </div>
     </section>
 
+    <section class="section" id="mobile">
+      <div class="section-head">
+        <h2>iPhone 与 iPad 伴侣版：随时随地开口写戏</h2>
+        <p>与 Mac 共享同一套 <code>WriterCore</code> 引擎与纯文本 <code>.md</code> 稿件格式，手机通勤口述、iPad 横屏双页改稿、回到 Mac 一键导出正式稿。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-kicker">MOBILE · VOICE FIRST</div>
+          <h3>点头像直入录音，自动折叠输入法</h3>
+          <p>轻点底部任意角色头像立刻开始口述；进入语音写作瞬间自动折叠并锁定隐藏软键盘，不挡视野，搭配底部与顶部双入口醒目红色「停止录音」按钮，单手也能顺畅写戏。</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">MOBILE · TEMPLATES</div>
+          <h3>刊物封面启动页 + 内置上手样稿</h3>
+          <p>打开即可一键新建空白剧本，或直接从「新手用法模板」与真实剧作《副作用》片段样稿起步，3 分钟直观体验场景编号、台词块居中左对齐与人物分场统计。</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">IPAD · WIDE &amp; DUAL PAGE</div>
+          <h3>iPad 大屏高视野、双页对照与沉浸模式</h3>
+          <p>iPad 横屏自动展开约 15% 极细无边框场次大纲，把 85% 视野还给正文；支持大屏双页对照写作（<code>⌘D</code>）与自然沉浸模式（<code>⌘\</code>，当前行 42% 居中 + 前后文柔焦），外接键盘快捷键与 Mac 完全一致。</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">MOBILE · ICLOUD &amp; PRIVACY</div>
+          <h3>iCloud 云盘直连，零登录不上传</h3>
+          <p>基于系统原生文档架构直接读写本机与你的个人 iCloud 云盘，不设第三方服务器、不收集稿件内容；内测版还内置最近 10 次启动诊断日志导出，方便快速定位真机问题。</p>
+        </article>
+      </div>
+      <div class="channel-bar">
+        <div>
+          <div style="font-size: 14.5px; font-weight: 600; color: var(--ink); margin-bottom: 3px;">官方信息发布与 TestFlight 内测频道（Telegram）</div>
+          <div style="font-size: 13px; color: var(--ink-2);">Mac / iOS / iPad 最新版本推送、TestFlight 公测链接与更新日志均在此第一时间发布：<a href="https://t.me/foxlaoytool" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 600; text-decoration: underline;">https://t.me/foxlaoytool</a></div>
+        </div>
+        <a class="btn btn-primary" href="https://t.me/foxlaoytool" target="_blank" rel="noopener">前往发布频道 →</a>
+      </div>
+    </section>
+
     <section class="section" id="download">
       <div class="download-panel">
         <h2>下载兔狲轻写 v0.8.1</h2>
-        <p>100% 本机运行、免登录免配置，开箱即用。macOS 桌面端与 iOS / iPadOS 移动端共享纯文本 <code>.md</code> 稿件格式与 iCloud 同步。</p>
-        <div class="hero-actions" style="margin-bottom: 18px;">
-          <a class="btn btn-primary" href="./兔狲轻写-0.8.1-macOS.zip" download>立即下载 macOS 通用版 (v0.8.1)</a>
-          <a class="btn btn-ghost" href="https://t.me/foxlaoytool" target="_blank" rel="noopener">加入官方频道获取 iOS / iPad TestFlight</a>
-        </div>
-        <div style="max-width: 720px; margin: 18px auto 0; padding: 18px 20px; border-radius: 12px; background: var(--outline-bg); border: 1px solid var(--border-soft); text-align: left;">
-          <div style="font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 6px;">iOS / iPadOS 手机与平板伴侣版（TestFlight 内测中）</div>
-          <p style="font-size: 13.5px; color: var(--ink-2); margin: 0 0 8px; max-width: none;">
-            原生适配 iPhone 与 iPad 横屏大屏：点头像即进语音写戏（自动折叠输入法 + 醒目红色停止按钮）、内置新手用法模板与《副作用》片段样稿、iPad 宽屏双页写作与自然沉浸专注模式，并通过系统 iCloud 云盘与 Mac 无缝互通。
-          </p>
-          <div style="font-size: 13px; color: var(--ink);">
-            官方信息发布频道（版本更新 · TestFlight 内测入口 · 问题反馈）：
-            <a href="https://t.me/foxlaoytool" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 600; text-decoration: underline;">https://t.me/foxlaoytool</a>
+        <p>100% 本机运行、免登录免配置，Mac 与 iPhone / iPad 共用标准 <code>.md</code> 稿件无缝接力。</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <div>
+              <div class="card-kicker">MACOS 桌面版 · V0.8.1 (BUILD 10)</div>
+              <h3 style="font-size: 18px; margin-bottom: 6px;">macOS 通用原生版</h3>
+              <p style="font-size: 13.5px; margin: 0;">支持 Apple Silicon &amp; Intel，含大屏高视野、双页书页连流（⌘D）、自然沉浸模式（⌘\）与 Whisper 离线高精度语音引擎。</p>
+            </div>
+            <div>
+              <a class="btn btn-primary" href="./兔狲轻写-0.8.1-macOS.zip" download style="width: 100%;">立即下载 macOS 版 (.zip · 3.2 MB)</a>
+              <div class="dl-meta" style="margin-top: 10px;">macOS 13.0+ · 解压即可运行</div>
+            </div>
+          </div>
+          <div class="dl-card">
+            <div>
+              <div class="card-kicker">IOS / IPADOS 伴侣版 · V0.8.1 (BUILD 14)</div>
+              <h3 style="font-size: 18px; margin-bottom: 6px;">iPhone &amp; iPad 版（TestFlight 内测）</h3>
+              <p style="font-size: 13.5px; margin: 0;">支持语音极速写戏、刊物封面启动页与内置模板、iPad 宽屏双页对照与沉浸模式，通过系统 iCloud 与 Mac 实时同步。</p>
+            </div>
+            <div>
+              <a class="btn btn-ghost" href="https://t.me/foxlaoytool" target="_blank" rel="noopener" style="width: 100%;">在官方频道获取 TestFlight 内测入口</a>
+              <div class="dl-meta" style="margin-top: 10px;">iOS / iPadOS 16.0+ · 频道 t.me/foxlaoytool</div>
+            </div>
           </div>
         </div>
-        <div class="dl-meta">v0.8.1 · macOS 13.0+ (Apple Silicon &amp; Intel) · iOS / iPadOS 16.0+</div>
       </div>
     </section>
   </main>
