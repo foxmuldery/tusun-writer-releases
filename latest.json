@@ -1,7 +1,7 @@
 {
-  "version": "0.8.1",
-  "build": 9,
-  "title": "兔狲轻写 v0.8.1",
-  "notes": "1. 新增 WhisperKit 端侧离线高精度语音引擎（支持 Small 轻快版与 Large-v3 Turbo 旗舰版按需下载至本机，100% 离线零上传）；\n2. 重构语音与角色设置弹窗排版，新增模型下载进度条，修复角色头像字母顺位错位；\n3. 加固音频采集线程隔离，提升长时语音写作稳定性。",
-  "url": "https://github.com/foxmuldery/tusun-writer-releases"
+  "version": "0.8.2",
+  "build": 13,
+  "title": "兔狲轻写 v0.8.2",
+  "notes": "1. 升级在线更新检测：支持同版本号下比较 Build 号，防止低/等/缺失 Build 误报，同版更新弹窗明确展示 Build 变化；\n2. 共享诊断日志新增单文件 256 KB 尾部读取上限，避免超长日志阻塞导出；\n3. 包含语音转场自动规整、Markdown 导出行内加粗清理与双页沉浸写作等近期改进。",
+  "url": "https://foxmuldery.github.io/tusun-writer-releases/"
 }
