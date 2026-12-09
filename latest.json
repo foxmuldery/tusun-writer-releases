@@ -1,7 +1,7 @@
 {
   "version": "0.8.2",
-  "build": 13,
+  "build": 14,
   "title": "兔狲轻写 v0.8.2",
-  "notes": "1. 升级在线更新检测：支持同版本号下比较 Build 号，防止低/等/缺失 Build 误报，同版更新弹窗明确展示 Build 变化；\n2. 共享诊断日志新增单文件 256 KB 尾部读取上限，避免超长日志阻塞导出；\n3. 包含语音转场自动规整、Markdown 导出行内加粗清理与双页沉浸写作等近期改进。",
-  "url": "https://foxmuldery.github.io/tusun-writer-releases/"
+  "notes": "1. 接入 Sparkle 2 应用内直接更新：从本版起支持应用内下载、EdDSA 验签、自动替换安装并重启；\n2. 升级在线更新检测：支持同版本号下比较 Build 号，防止低/等/缺失 Build 误报；\n3. 共享诊断日志新增单文件 256 KB 尾部读取上限，避免超长日志阻塞导出；\n4. 包含语音转场自动规整、Markdown 导出行内加粗清理与双页沉浸写作等近期改进。",
+  "url": "https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.2-macOS.zip"
 }
