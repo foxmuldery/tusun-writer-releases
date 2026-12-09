@@ -6,14 +6,14 @@
     <description>兔狲轻写（TusunWriter）macOS 应用内自动更新源</description>
     <language>zh-CN</language>
     <item>
-      <title>兔狲轻写 v0.8.2 (Build 14)</title>
+      <title>兔狲轻写 v0.8.3 (Build 15)</title>
       <link>https://writer.bianjuziyuan.com/</link>
-      <sparkle:version>14</sparkle:version>
-      <sparkle:shortVersionString>0.8.2</sparkle:shortVersionString>
+      <sparkle:version>15</sparkle:version>
+      <sparkle:shortVersionString>0.8.3</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <pubDate>Wed, 09 Dec 2026 01:20:37 GMT</pubDate>
-      <description><![CDATA[<h3>兔狲轻写 v0.8.2（Build 14）</h3><ul><li>1. 接入 Sparkle 2 应用内直接更新：从本版起支持应用内下载、EdDSA 验签、自动替换安装并重启；</li><li>2. 升级在线更新检测：支持同版本号下比较 Build 号，防止低/等/缺失 Build 误报；</li><li>3. 共享诊断日志新增单文件 256 KB 尾部读取上限，避免超长日志阻塞导出；</li><li>4. 包含语音转场自动规整、Markdown 导出行内加粗清理与双页沉浸写作等近期改进。</li></ul>]]></description>
-      <enclosure url="https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.2-macOS.zip" length="4554381" type="application/octet-stream" sparkle:edSignature="AuiogfbM7AgQaWUUKrlXdyQx/uKymaYQz3LgaS3dWRxyygNwLHrh9m3u0k5EgZcQjalP22u0oPhbh46FWZo3Bw==" />
+      <pubDate>Wed, 09 Dec 2026 06:55:17 GMT</pubDate>
+      <description><![CDATA[<h3>兔狲轻写 v0.8.3（Build 15）</h3><ul><li>1. 新增每场戏左右双侧场次号：页边距对称显示场号，点击即可直接改号、顺延重排或快速跳场，PDF/DOCX 导出同步呈现；</li><li>2. 加固外部导入存储层并发安全：按目标目录串行判重、不覆盖原子发布并支持任务取消保护，杜绝同名异内容覆盖；</li><li>3. 编辑器排版绘制与语音听写热路径全面提速：仅绘制可见区域场号、异步诊断日志与语音节流退避；</li><li>4. 支持 Sparkle 2 应用内一键下载、EdDSA 验签并自动替换重启升级。</li></ul>]]></description>
+      <enclosure url="https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.3-macOS.zip" length="4635451" type="application/octet-stream" sparkle:edSignature="ehX+Q+8PbQ9P/fKuYhqdIM4B+cz39EYCgFwINzuJXDhxSjB8PCfk8I/dHmwmBd+JsIpJqp9IsfBTmeDSuI5mCQ==" />
     </item>
   </channel>
 </rss>
