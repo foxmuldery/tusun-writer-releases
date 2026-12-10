@@ -424,6 +424,33 @@
     .hero-meta-link:hover { color: var(--ink-muted); }
 
 
+    .hero-ios-soon {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      font-size: 12.5px;
+      color: #A2A6AE;
+      letter-spacing: 0.04em;
+      transition: color 0.2s ease;
+    }
+
+
+    .hero-ios-soon:hover { color: var(--ink-light); }
+
+
+    .ios-soon-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      border: 1px solid rgba(217, 119, 6, 0.48);
+      padding: 2px 8px;
+      line-height: 1.4;
+    }
+
+
     .hero-paper-prop { justify-self: end; position: relative; width: min(440px, 100%); aspect-ratio: 1 / 1.38; transition: opacity 0.6s ease; }
     .paper-stack-back { position: absolute; inset: 0; background: #E6E1D7; transform: rotate(-1.6deg) translate(-6px, 4px); opacity: 0.7; }
     .paper-stack-mid { position: absolute; inset: 0; background: #ECE8DF; transform: rotate(0.9deg) translate(4px, 2px); opacity: 0.85; }
@@ -1235,6 +1262,10 @@
             </a>
             <a href="#workbench" class="hero-meta-link tabular" id="heroVersionMeta">v0.8.4 · APPLE NOTARIZED</a>
           </div>
+          <a href="#download" class="hero-ios-soon">
+            <span class="ios-soon-tag">iOS 即将上线</span>
+            <span>iPhone &amp; iPad 版即将上架 App Store · 现可加入 TestFlight 抢先公测 →</span>
+          </a>
         </div>
 
 
@@ -1451,7 +1482,7 @@
           </div>
           <div class="principle-row reveal">
             <span class="principle-num tabular">05</span>
-            <p class="two-tone"><strong>Mac、iPhone 与 iPad 全端原生，个人 iCloud 无缝接力。</strong>共享同一套 WriterCore 内核与纯文本 .md 文件，手机通勤语音口述、iPad 横屏双页改稿、回 Mac 终稿交付；支持微信与系统文件原子防覆盖导入。</p>
+            <p class="two-tone"><strong>Mac 现已发布，iPhone / iPad 版即将上线，个人 iCloud 无缝接力。</strong>三端共享同一套 WriterCore 内核与纯文本 .md 文件，手机通勤语音口述、iPad 横屏双页改稿、回 Mac 终稿交付（iOS 版即将正式上架 App Store，现已开放 TestFlight 抢先体验）。</p>
           </div>
           <div class="principle-row reveal">
             <span class="principle-num tabular">06</span>
@@ -1492,8 +1523,9 @@
 
               <a href="https://testflight.apple.com/join/mNtY7DZS" target="_blank" rel="noopener noreferrer" class="dl-row">
                 <div class="dl-main">
-                  <span class="dl-name">iPhone / iPad 伴侣版</span>
-                  <span class="dl-spec tabular">v0.8.2 · TestFlight 公测 · 语音小组件 &amp; 双页</span>
+                  <span class="dl-name">iPhone / iPad 版</span>
+                  <span class="ios-soon-tag">即将上线</span>
+                  <span class="dl-spec tabular">App Store 即将上架 · TestFlight 抢先公测 v0.8.2</span>
                 </div>
                 <span class="dl-arrow" aria-hidden="true">→</span>
               </a>
