@@ -164,27 +164,15 @@
       top: 16.6667%;
       width: 29.0039%;
       height: 68.7500%;
-      perspective: 1800px;
-      perspective-origin: 20% 48%;
       pointer-events: auto;
       cursor: pointer;
     }
 
 
-    .hero-sheet-under,
-    .hero-sheet-leaf {
+    .hero-sheet-static,
+    .hero-curl-canvas {
       position: absolute;
       inset: 0;
-      overflow: hidden;
-      backface-visibility: hidden;
-    }
-
-
-    .hero-sheet-under { z-index: 1; }
-
-
-    .hero-sheet-under img,
-    .hero-sheet-leaf img {
       width: 100%;
       height: 100%;
       display: block;
@@ -193,91 +181,8 @@
     }
 
 
-    .hero-under-shadow {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      background: linear-gradient(90deg, rgba(16, 15, 13, 0.42) 0%, rgba(16, 15, 13, 0.22) 38%, rgba(16, 15, 13, 0.0) 78%);
-      transform-origin: left center;
-    }
-
-
-    .hero-sheet-leaf {
-      z-index: 3;
-      transform-origin: 0% 48%;
-      will-change: transform, opacity;
-      box-shadow: 0 0 0 rgba(0, 0, 0, 0);
-    }
-
-
-    .hero-leaf-sheen {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      background: linear-gradient(108deg, rgba(255, 250, 240, 0) 22%, rgba(255, 252, 245, 0.42) 52%, rgba(28, 25, 22, 0.22) 86%, rgba(18, 16, 14, 0.38) 100%);
-    }
-
-
-    .hero-sheet-slot.is-turning .hero-sheet-leaf {
-      animation: page-turn-leaf 1.28s cubic-bezier(0.62, 0.02, 0.26, 1) forwards;
-    }
-
-
-    .hero-sheet-slot.is-turning .hero-leaf-sheen {
-      animation: page-turn-sheen 1.28s cubic-bezier(0.62, 0.02, 0.26, 1) forwards;
-    }
-
-
-    .hero-sheet-slot.is-turning .hero-under-shadow {
-      animation: page-turn-under-shadow 1.28s cubic-bezier(0.62, 0.02, 0.26, 1) forwards;
-    }
-
-
-    @keyframes page-turn-leaf {
-      0% {
-        transform: rotateY(0deg) translateZ(0px) skewY(0deg);
-        opacity: 1;
-        box-shadow: 0 0 0 rgba(0, 0, 0, 0);
-      }
-      18% {
-        transform: rotateY(-14deg) translateZ(8px) skewY(-0.8deg);
-        opacity: 1;
-        box-shadow: -14px 10px 26px rgba(0, 0, 0, 0.26);
-      }
-      62% {
-        transform: rotateY(-64deg) translateZ(16px) skewY(-1.8deg);
-        opacity: 0.96;
-        box-shadow: -28px 18px 44px rgba(0, 0, 0, 0.34);
-      }
-      84% {
-        transform: rotateY(-82deg) translateZ(10px) skewY(-1.2deg);
-        opacity: 0.48;
-        box-shadow: -18px 12px 24px rgba(0, 0, 0, 0.2);
-      }
-      100% {
-        transform: rotateY(-90deg) translateZ(0px) skewY(0deg);
-        opacity: 0;
-        box-shadow: 0 0 0 rgba(0, 0, 0, 0);
-      }
-    }
-
-
-    @keyframes page-turn-sheen {
-      0% { opacity: 0; }
-      35% { opacity: 0.78; }
-      72% { opacity: 0.52; }
-      100% { opacity: 0.12; }
-    }
-
-
-    @keyframes page-turn-under-shadow {
-      0% { opacity: 0.0; transform: scaleX(1.0); }
-      22% { opacity: 0.72; transform: scaleX(0.95); }
-      68% { opacity: 0.42; transform: scaleX(0.44); }
-      100% { opacity: 0; transform: scaleX(0.06); }
-    }
+    .hero-sheet-static { z-index: 1; }
+    .hero-curl-canvas { z-index: 3; }
 
 
     .hero-pencil-layer {
@@ -362,15 +267,7 @@
 
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-sheet-slot.is-turning .hero-sheet-leaf {
-        animation: none;
-        opacity: 0;
-        transition: opacity 0.25s ease;
-      }
-      .hero-sheet-slot.is-turning .hero-leaf-sheen,
-      .hero-sheet-slot.is-turning .hero-under-shadow {
-        animation: none;
-      }
+      .hero-curl-canvas { display: none; }
     }
 
 
@@ -962,14 +859,8 @@
         <div class="hero-stage-cover">
           <img class="hero-bg-img" id="heroBgImg" src="./hero-desk-bg.jpg" alt="" aria-hidden="true" />
           <div class="hero-sheet-slot" id="heroSheetSlot" role="button" tabindex="0" aria-label="点击翻页切换好莱坞居中与国产剧格式">
-            <div class="hero-sheet-under">
-              <img id="heroUnderImg" src="./hero-sheet-cn.jpg" alt="国产剧格式剧本预览" />
-              <div class="hero-under-shadow" aria-hidden="true"></div>
-            </div>
-            <div class="hero-sheet-leaf" id="heroLeaf">
-              <img id="heroLeafImg" src="./hero-sheet-hw.jpg" alt="好莱坞居中格式剧本预览" />
-              <div class="hero-leaf-sheen" aria-hidden="true"></div>
-            </div>
+            <img class="hero-sheet-static" id="heroStaticImg" src="./hero-sheet-hw.jpg" alt="剧本格式预览" />
+            <canvas class="hero-curl-canvas" id="heroCurlCanvas" width="1188" height="1584" aria-hidden="true"></canvas>
             <img class="hero-pencil-layer" src="./hero-pencil.png" alt="" aria-hidden="true" />
           </div>
           <div class="hero-flip-bar">
@@ -1252,97 +1143,368 @@
 
 
       var heroEl = document.getElementById('hero');
-      var heroStageWrap = document.getElementById('heroStageWrap');
       var heroSheetSlot = document.getElementById('heroSheetSlot');
-      var heroLeaf = document.getElementById('heroLeaf');
-      var heroLeafImg = document.getElementById('heroLeafImg');
-      var heroUnderImg = document.getElementById('heroUnderImg');
+      var heroStaticImg = document.getElementById('heroStaticImg');
+      var heroCanvas = document.getElementById('heroCurlCanvas');
       var heroFlipBtn = document.getElementById('heroFlipBtn');
       var heroLabelHw = document.getElementById('heroLabelHw');
       var heroLabelCn = document.getElementById('heroLabelCn');
 
-      var SHEET_SRC = { hw: './hero-sheet-hw.jpg', cn: './hero-sheet-cn.jpg' };
+      var SHEET_W = 594;
+      var SHEET_H = 792;
+      var DPR = 2;
+      var ctx = heroCanvas ? heroCanvas.getContext('2d') : null;
+      var sheetImgs = { hw: new Image(), cn: new Image() };
+      var sheetsLoaded = 0;
+
       var heroFormat = 'hw';
-      var heroTurning = false;
-      var heroPaused = false;
+      var heroHovered = false;
       var heroTimer = null;
       var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Continuous page-curl state: p in [0, 1]
+      var curlP = 0;
+      var isFlipping = false;
+      var flipStartP = 0;
+      var flipStartTime = 0;
+      var flipDuration = 1850;
+      var labelSwitched = false;
+      var rafId = null;
+      var lastFrameTime = 0;
 
       function syncHeroLabels(mode) {
         if (heroLabelHw) heroLabelHw.classList.toggle('active', mode === 'hw');
         if (heroLabelCn) heroLabelCn.classList.toggle('active', mode === 'cn');
       }
 
+      // Clip rectangle [0..W, 0..H] to half-plane dot(P, n) >= sFold (keepPositive=true) or <= sFold
+      function clipRectHalfPlane(nx, ny, sFold, keepPositive) {
+        var poly = [
+          { x: 0, y: 0 },
+          { x: SHEET_W, y: 0 },
+          { x: SHEET_W, y: SHEET_H },
+          { x: 0, y: SHEET_H }
+        ];
+        var out = [];
+        function dist(pt) {
+          var d = pt.x * nx + pt.y * ny - sFold;
+          return keepPositive ? d : -d;
+        }
+        for (var i = 0; i < poly.length; i++) {
+          var cur = poly[i];
+          var prev = poly[(i + poly.length - 1) % poly.length];
+          var dCur = dist(cur);
+          var dPrev = dist(prev);
+          if (dCur >= 0) {
+            if (dPrev < 0) {
+              var t = dPrev / (dPrev - dCur);
+              out.push({ x: prev.x + t * (cur.x - prev.x), y: prev.y + t * (cur.y - prev.y) });
+            }
+            out.push(cur);
+          } else if (dPrev >= 0) {
+            var t2 = dPrev / (dPrev - dCur);
+            out.push({ x: prev.x + t2 * (cur.x - prev.x), y: prev.y + t2 * (cur.y - prev.y) });
+          }
+        }
+        return out;
+      }
+
+      function tracePoly(c, pts) {
+        c.beginPath();
+        for (var i = 0; i < pts.length; i++) {
+          if (i === 0) c.moveTo(pts[i].x, pts[i].y);
+          else c.lineTo(pts[i].x, pts[i].y);
+        }
+        c.closePath();
+      }
+
+      function drawPaperCurl(p) {
+        if (!ctx || sheetsLoaded < 2) return;
+        var currImg = sheetImgs[heroFormat];
+        var nextImg = sheetImgs[heroFormat === 'hw' ? 'cn' : 'hw'];
+
+        ctx.save();
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        ctx.clearRect(0, 0, SHEET_W, SHEET_H);
+
+        if (p <= 0.0008) {
+          ctx.drawImage(currImg, 0, 0, SHEET_W, SHEET_H);
+          ctx.restore();
+          return;
+        }
+        if (p >= 0.9992) {
+          ctx.drawImage(nextImg, 0, 0, SHEET_W, SHEET_H);
+          ctx.restore();
+          return;
+        }
+
+        // Gentle diagonal angle: starts at natural 40deg corner lift, sweeps smoothly to 16deg
+        var theta = (40 - 24 * p) * Math.PI / 180;
+        var nx = Math.cos(theta);
+        var ny = -Math.sin(theta);
+
+        var sMax = SHEET_W * nx; // top-right (W, 0)
+        var sMin = SHEET_H * ny; // bottom-left (0, H)
+        var sFold = sMax - p * (sMax - sMin + 28);
+
+        // 1) Draw newly revealed underlying sheet (full base)
+        ctx.drawImage(nextImg, 0, 0, SHEET_W, SHEET_H);
+
+        // 2) Soft cast shadow from the curling fold onto the revealed underlying sheet (s >= sFold)
+        var revealedPoly = clipRectHalfPlane(nx, ny, sFold, true);
+        if (revealedPoly.length >= 3) {
+          var bell = Math.sin(Math.min(1, p * 1.08) * Math.PI);
+          var castAlpha = 0.25 * Math.pow(bell, 0.7);
+          var shadowW = 36 + 44 * bell;
+          var mx = sFold * nx;
+          var my = sFold * ny;
+          ctx.save();
+          tracePoly(ctx, revealedPoly);
+          ctx.clip();
+          var castGrad = ctx.createLinearGradient(mx, my, mx + nx * shadowW, my + ny * shadowW);
+          castGrad.addColorStop(0.0, 'rgba(18, 16, 13, ' + castAlpha.toFixed(3) + ')');
+          castGrad.addColorStop(0.32, 'rgba(18, 16, 13, ' + (castAlpha * 0.38).toFixed(3) + ')');
+          castGrad.addColorStop(1.0, 'rgba(18, 16, 13, 0)');
+          ctx.fillStyle = castGrad;
+          ctx.fillRect(0, 0, SHEET_W, SHEET_H);
+          ctx.restore();
+        }
+
+        // 3) Draw remaining flat part of current sheet (s <= sFold)
+        var flatPoly = clipRectHalfPlane(nx, ny, sFold, false);
+        if (flatPoly.length >= 3) {
+          ctx.save();
+          tracePoly(ctx, flatPoly);
+          ctx.clip();
+          ctx.drawImage(currImg, 0, 0, SHEET_W, SHEET_H);
+          ctx.restore();
+        }
+
+        // 4) Draw real geometrically reflected curled-back cotton paper flap
+        if (revealedPoly.length >= 3) {
+          var flapFade = p > 0.70 ? Math.pow(Math.max(0, (1 - p) / 0.30), 1.15) : 1;
+          var flapPoly = [];
+          for (var i = 0; i < revealedPoly.length; i++) {
+            var v = revealedPoly[i];
+            var d = v.x * nx + v.y * ny - sFold;
+            flapPoly.push({
+              x: v.x - 2 * d * nx,
+              y: v.y - 2 * d * ny
+            });
+          }
+
+          if (flapFade > 0.005) {
+            var fx = sFold * nx;
+            var fy = sFold * ny;
+
+            // Soft drop shadow cast by the curled flap onto the flat sheet below it
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(0, 0, SHEET_W, SHEET_H);
+            ctx.clip();
+            ctx.globalAlpha = flapFade;
+            ctx.shadowColor = 'rgba(18, 15, 12, 0.24)';
+            ctx.shadowBlur = 22;
+            ctx.shadowOffsetX = -4;
+            ctx.shadowOffsetY = 7;
+            ctx.fillStyle = '#E4DFD4';
+            tracePoly(ctx, flapPoly);
+            ctx.fill();
+            ctx.restore();
+
+            // Warm archival cotton rag back face + subtle translucent ink bleed + warm studio bend shading
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(0, 0, SHEET_W, SHEET_H);
+            ctx.clip();
+            tracePoly(ctx, flapPoly);
+            ctx.clip();
+
+            ctx.globalAlpha = flapFade;
+            ctx.fillStyle = '#E5E0D5';
+            ctx.fillRect(0, 0, SHEET_W, SHEET_H);
+
+            // Subtle mirrored cotton-paper ink show-through (~6% opacity)
+            ctx.save();
+            ctx.globalAlpha = 0.06 * flapFade;
+            ctx.transform(
+              1 - 2 * nx * nx,
+              -2 * nx * ny,
+              -2 * nx * ny,
+              1 - 2 * ny * ny,
+              2 * sFold * nx,
+              2 * sFold * ny
+            );
+            ctx.drawImage(currImg, 0, 0, SHEET_W, SHEET_H);
+            ctx.restore();
+
+            // Warm cylindrical curve highlight & crease depth perpendicular to fold line (-n direction)
+            var bendSpan = Math.min(180, 44 + p * 175);
+            var bendGrad = ctx.createLinearGradient(fx, fy, fx - nx * bendSpan, fy - ny * bendSpan);
+            bendGrad.addColorStop(0.00, 'rgba(38, 33, 26, 0.18)');
+            bendGrad.addColorStop(0.10, 'rgba(255, 250, 238, 0.38)');
+            bendGrad.addColorStop(0.28, 'rgba(252, 246, 234, 0.16)');
+            bendGrad.addColorStop(0.60, 'rgba(36, 31, 25, 0.04)');
+            bendGrad.addColorStop(1.00, 'rgba(28, 24, 19, 0.10)');
+            ctx.fillStyle = bendGrad;
+            ctx.fillRect(0, 0, SHEET_W, SHEET_H);
+
+            // Soft warm paper-edge highlight along lifted edge
+            ctx.strokeStyle = 'rgba(252, 247, 236, ' + (0.50 * flapFade).toFixed(3) + ')';
+            ctx.lineWidth = 0.9;
+            tracePoly(ctx, flapPoly);
+            ctx.stroke();
+
+            ctx.restore();
+          }
+        }
+
+        ctx.restore();
+      }
+
+      // Silky single-curve easing: soft fingertip lift, fluid glide, velvety settle (zero segment bumps)
+      function silkyEase(t) {
+        var s = 0.5 - 0.5 * Math.cos(Math.PI * t);
+        return Math.pow(s, 0.94);
+      }
+
+      function tickLoop(now) {
+        if (!lastFrameTime) lastFrameTime = now;
+        var dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+
+        if (isFlipping) {
+          var elapsed = now - flipStartTime;
+          var t = Math.min(1, elapsed / flipDuration);
+          var eased = silkyEase(t);
+          curlP = flipStartP + (1 - flipStartP) * eased;
+          drawPaperCurl(curlP);
+
+          if (!labelSwitched && curlP >= 0.52) {
+            labelSwitched = true;
+            syncHeroLabels(heroFormat === 'hw' ? 'cn' : 'hw');
+          }
+
+          if (t >= 1) {
+            heroFormat = heroFormat === 'hw' ? 'cn' : 'hw';
+            if (heroStaticImg) heroStaticImg.src = heroFormat === 'hw' ? './hero-sheet-hw.jpg' : './hero-sheet-cn.jpg';
+            syncHeroLabels(heroFormat);
+            isFlipping = false;
+            curlP = 0;
+            drawPaperCurl(0);
+            scheduleHeroFlip(4400);
+            if (!heroHovered) {
+              rafId = null;
+              return;
+            }
+          }
+          rafId = requestAnimationFrame(tickLoop);
+          return;
+        }
+
+        // Gentle spring-damped corner hover peek (0 <-> 0.072)
+        var targetPeek = heroHovered && !reducedMotion ? 0.072 : 0;
+        var diff = targetPeek - curlP;
+        if (Math.abs(diff) < 0.0005) {
+          curlP = targetPeek;
+          drawPaperCurl(curlP);
+          rafId = null;
+          return;
+        }
+        curlP += diff * (1 - Math.exp(-10 * dt));
+        drawPaperCurl(curlP);
+        rafId = requestAnimationFrame(tickLoop);
+      }
+
+      function ensureLoop() {
+        if (!rafId) {
+          lastFrameTime = 0;
+          rafId = requestAnimationFrame(tickLoop);
+        }
+      }
+
       function scheduleHeroFlip(delayMs) {
         clearTimeout(heroTimer);
         if (reducedMotion) return;
         heroTimer = setTimeout(function () {
-          if (!heroPaused && !document.hidden) {
+          if (!heroHovered && !document.hidden) {
             triggerHeroFlip();
           } else {
-            scheduleHeroFlip(1800);
+            scheduleHeroFlip(2000);
           }
         }, delayMs);
       }
 
       function triggerHeroFlip() {
-        if (heroTurning || !heroSheetSlot || !heroLeaf) return;
-        heroTurning = true;
-        var nextFormat = heroFormat === 'hw' ? 'cn' : 'hw';
-        heroUnderImg.src = SHEET_SRC[nextFormat];
-        heroLeafImg.src = SHEET_SRC[heroFormat];
-        // Force style flush so repeated animations trigger cleanly
-        void heroSheetSlot.offsetWidth;
-        heroSheetSlot.classList.add('is-turning');
-
-        var finishMs = reducedMotion ? 260 : 1290;
-        setTimeout(function () {
-          heroFormat = nextFormat;
-          var afterNext = heroFormat === 'hw' ? 'cn' : 'hw';
-          heroLeafImg.src = SHEET_SRC[heroFormat];
-          heroUnderImg.src = SHEET_SRC[afterNext];
-          heroSheetSlot.classList.remove('is-turning');
+        if (isFlipping || sheetsLoaded < 2) return;
+        if (reducedMotion) {
+          heroFormat = heroFormat === 'hw' ? 'cn' : 'hw';
+          if (heroStaticImg) heroStaticImg.src = heroFormat === 'hw' ? './hero-sheet-hw.jpg' : './hero-sheet-cn.jpg';
           syncHeroLabels(heroFormat);
-          heroTurning = false;
-          scheduleHeroFlip(4200);
-        }, finishMs);
+          return;
+        }
+        isFlipping = true;
+        flipStartP = curlP;
+        flipStartTime = performance.now();
+        labelSwitched = false;
+        ensureLoop();
       }
 
-      // Start auto page-turn once the Hero studio layers are ready (falls back cleanly only on load error)
-      var heroReadyStarted = false;
-      function startHeroCycle() {
-        if (heroReadyStarted) return;
-        heroReadyStarted = true;
-        scheduleHeroFlip(3200);
-      }
-
-      var heroBgEl = document.getElementById('heroBgImg');
-      if (heroBgEl) {
-        if (heroBgEl.complete && heroBgEl.naturalWidth > 0) {
-          startHeroCycle();
-        } else {
-          heroBgEl.addEventListener('load', startHeroCycle, { once: true });
-          heroBgEl.addEventListener('error', function () {
-            if (heroEl) heroEl.classList.add('photo-error');
-          }, { once: true });
+      function onSheetReady() {
+        sheetsLoaded += 1;
+        if (sheetsLoaded === 2) {
+          drawPaperCurl(0);
+          scheduleHeroFlip(2800);
         }
       }
 
+      sheetImgs.hw.onload = onSheetReady;
+      sheetImgs.cn.onload = onSheetReady;
+      sheetImgs.hw.src = './hero-sheet-hw.jpg';
+      sheetImgs.cn.src = './hero-sheet-cn.jpg';
+
+      var heroBgEl = document.getElementById('heroBgImg');
+      if (heroBgEl) {
+        heroBgEl.addEventListener('error', function () {
+          if (heroEl) heroEl.classList.add('photo-error');
+        }, { once: true });
+      }
+
       if (heroSheetSlot) {
-        heroSheetSlot.addEventListener('mouseenter', function () { heroPaused = true; });
-        heroSheetSlot.addEventListener('mouseleave', function () { heroPaused = false; });
-        heroSheetSlot.addEventListener('click', function () { clearTimeout(heroTimer); triggerHeroFlip(); });
+        heroSheetSlot.addEventListener('mouseenter', function () {
+          heroHovered = true;
+          ensureLoop();
+        });
+        heroSheetSlot.addEventListener('mouseleave', function () {
+          heroHovered = false;
+          ensureLoop();
+        });
+        heroSheetSlot.addEventListener('click', function () {
+          clearTimeout(heroTimer);
+          triggerHeroFlip();
+        });
         heroSheetSlot.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clearTimeout(heroTimer); triggerHeroFlip(); }
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            clearTimeout(heroTimer);
+            triggerHeroFlip();
+          }
         });
       }
       if (heroFlipBtn) {
-        heroFlipBtn.addEventListener('mouseenter', function () { heroPaused = true; });
-        heroFlipBtn.addEventListener('mouseleave', function () { heroPaused = false; });
+        heroFlipBtn.addEventListener('mouseenter', function () { heroHovered = true; ensureLoop(); });
+        heroFlipBtn.addEventListener('mouseleave', function () { heroHovered = false; ensureLoop(); });
         heroFlipBtn.addEventListener('click', function () { clearTimeout(heroTimer); triggerHeroFlip(); });
       }
-      // Expose test hook for clean deterministic frame capture without affecting normal users
-      window.__triggerHeroFlip = triggerHeroFlip;
+
+      // Deterministic frame preview hook for visual QC
+      window.__renderCurlFrame = function (p) {
+        clearTimeout(heroTimer);
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        isFlipping = false;
+        drawPaperCurl(p);
+        syncHeroLabels(p >= 0.52 ? (heroFormat === 'hw' ? 'cn' : 'hw') : heroFormat);
+      };
 
 
       var navEl = document.getElementById('siteNav');
