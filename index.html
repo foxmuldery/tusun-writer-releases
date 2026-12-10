@@ -930,6 +930,12 @@
     .md-note { color: #7C8492; font-style: italic; }
 
 
+    .note-mode-wrap h3 { font-family: var(--font-serif); font-size: 18px; font-weight: 500; color: var(--paper-ink); margin-bottom: 16px; letter-spacing: 0.04em; }
+    .note-mode-wrap p { font-size: 14px; line-height: 1.95; color: #2B2925; margin-bottom: 14px; }
+    .note-mode-wrap .note-tag { font-family: var(--font-mono); font-size: 11px; color: #8E897F; letter-spacing: 0.06em; margin-bottom: 18px; display: block; }
+    .char-jump-note { width: 100%; margin-top: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: 0.03em; min-height: 16px; }
+
+
     .sheet-break { margin: 26px 0 22px; border-top: 1px dashed rgba(28, 27, 25, 0.16); position: relative; }
     .sheet-break span { position: absolute; right: 0; top: -10px; background: var(--paper-sheet); padding-left: 8px; font-family: var(--font-mono); font-size: 11px; color: #9A958B; }
 
@@ -1362,20 +1368,22 @@
           <div class="format-tabs" role="tablist" aria-label="剧本版式切换">
             <button class="format-tab" role="tab" aria-selected="true" data-mode="hw">好莱坞居中</button>
             <button class="format-tab" role="tab" aria-selected="false" data-mode="cn">国产剧 A4 宋体</button>
+            <button class="format-tab" role="tab" aria-selected="false" data-mode="note">纯净笔记</button>
             <button class="format-tab" role="tab" aria-selected="false" data-mode="md">纯本地 .md</button>
           </div>
 
 
           <div class="workbench-controls">
             <div class="control-group" id="charFilterGroup">
-              <span>角色围读：</span>
+              <span>人物分场：</span>
               <button class="char-btn active" data-char="all">全部</button>
-              <button class="char-btn" data-char="chen">林默</button>
-              <button class="char-btn" data-char="lu">苏砚</button>
+              <button class="char-btn" data-char="chen">林默 (2场)</button>
+              <button class="char-btn" data-char="lu">苏砚 (1场)</button>
             </div>
             <button class="hold-peek-btn" id="holdPeekBtn" title="按住透视底层 .md 明文">
               <span>[HOLD] 透视 .md 原稿</span>
             </button>
+            <div class="char-jump-note" id="charJumpNote" aria-live="polite"></div>
           </div>
         </div>
 
@@ -1415,7 +1423,7 @@
             <p class="eyebrow">CORE FEATURES / 简洁 · 安全 · 本地 · 免费</p>
             <h2 class="section-title" style="margin-bottom: 0;">只留编剧高频动作，其余退场。</h2>
           </div>
-          <p class="eyebrow tabular" style="margin-bottom: 6px;">01 — 06</p>
+          <p class="eyebrow tabular" style="margin-bottom: 6px;">01 — 08</p>
         </div>
 
 
@@ -1466,7 +1474,7 @@
         <div class="principles-list">
           <div class="principle-row reveal">
             <span class="principle-num tabular">01</span>
-            <p class="two-tone"><strong>高速离线语音写戏与智能标点。</strong>8 槽位（1 场景、2 动作、A–F 角色）单键直录，端侧 Whisper 离线识别、自然停顿自动分句加标点与预设角色同音纠偏，支持 ⇧⌘R 全局语音记灵感。</p>
+            <p class="two-tone"><strong>高速离线语音写戏与智能标点。</strong>8 槽位（1 场景、2 动作、A–F 角色）单键直录、切槽位自动封口；端侧 Whisper 离线识别、自然停顿自动分句补「，。？！」，角色同音纠偏，场景首词规范为「内 / 外 / 内/外」，支持 ⇧⌘R 全局语音记灵感。</p>
           </div>
           <div class="principle-row reveal">
             <span class="principle-num tabular">02</span>
@@ -1474,19 +1482,27 @@
           </div>
           <div class="principle-row reveal">
             <span class="principle-num tabular">03</span>
-            <p class="two-tone"><strong>剧本 / 笔记双模式，大屏双页对照与柔焦沉浸。</strong>写大纲、田调与小传一键切至纯净「笔记模式」自动隐藏剧本栏；Mac 与 iPad 支持大屏双页连流对照（⌘D）与当前行柔焦沉浸模式（⌘\）。</p>
+            <p class="two-tone"><strong>剧本 / 笔记双模式 + 刊物封面启动页与内置上手样稿。</strong>新建文稿可选「剧本模式」或纯净「笔记模式」（写大纲与小传自动收起剧本栏并按文件记忆）；开机即见刊物封面启动页，内置「新手用法模板」与真实剧作《副作用》样稿，3 分钟零门槛上手。</p>
           </div>
           <div class="principle-row reveal">
             <span class="principle-num tabular">04</span>
-            <p class="two-tone"><strong>侧边场次大纲与人物分场统计。</strong>自动解析全稿场次与角色，实时统计每位人物「共多少场」，点击「下一场」按出场顺序循环定位，查人物线与调场次一目了然。</p>
+            <p class="two-tone"><strong>iPad 85% 宽阔视野、大屏双页对照（⌘D）与柔焦沉浸（⌘\）。</strong>iPad 横屏自动展开约 15% 极细无边框大纲，把 85% 视野还给正文；支持当前行居中柔焦沉浸，外接键盘快捷键（⌘R / ⌘D / ⌘\ / ⌘[ / ⌘] / ⌘E）与 Mac 完全一致且配悬停提示。</p>
           </div>
           <div class="principle-row reveal">
             <span class="principle-num tabular">05</span>
-            <p class="two-tone"><strong>Mac 现已发布，iPhone / iPad 版即将上线，个人 iCloud 无缝接力。</strong>三端共享同一套 WriterCore 内核与纯文本 .md 文件，手机通勤语音口述、iPad 横屏双页改稿、回 Mac 终稿交付（iOS 版即将正式上架 App Store，现已开放 TestFlight 抢先体验）。</p>
+            <p class="two-tone"><strong>侧边场次大纲与人物分场统计循环定位。</strong>自动解析全稿场次与出场角色，实时统计每位人物「共多少场」，点击「下一场」按出场顺序循环定位，查人物线与调场次一目了然。</p>
           </div>
           <div class="principle-row reveal">
             <span class="principle-num tabular">06</span>
-            <p class="two-tone"><strong>原生轻快，一键无水印交付 Word 与 PDF。</strong>纯 Swift 原生构建、全套 2 键快捷键（⌘R / ⌘D / ⌘\ / ⌘⇧L / ⌘E），导出自动过滤 // 备注且中/美式双版式严格对齐；macOS 公证版内置 Sparkle 2 应用内静默更新。</p>
+            <p class="two-tone"><strong>Mac 现已发布，iPhone / iPad 版即将上线，个人 iCloud 与微信无缝接力。</strong>三端共享 WriterCore 内核与纯本地 .md 文件（iOS 版即将上架 App Store，现开放 TestFlight 公测）；手机点头像直录自动锁收键盘、桌面语音小组件，支持微信与系统「文件」App 原子防覆盖导入。</p>
+          </div>
+          <div class="principle-row reveal">
+            <span class="principle-num tabular">07</span>
+            <p class="two-tone"><strong>原生轻快，一键无水印交付 Word / PDF + Sparkle 2 静默直更。</strong>纯 Swift 原生构建（Apple Silicon &amp; Intel 通用），导出自动过滤 // 备注且中/美式双版式左基准线严格对齐；macOS 公证版解压即用，内置 Sparkle 2 应用内在线更新。</p>
+          </div>
+          <div class="principle-row reveal">
+            <span class="principle-num tabular">08</span>
+            <p class="two-tone"><strong>调用系统原生字体（零版权风险）+ 隐私安全诊断日志。</strong>绝不捆绑任何第三方商用字体；内测版仅在本地保留最近 10 次启动诊断日志（严禁记录任何剧本正文或口述台词），方便排障且 100% 守住稿件隐私。</p>
           </div>
         </div>
       </div>
@@ -1515,7 +1531,7 @@
               <a id="macDownloadRow" href="https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.4-macOS.zip" class="dl-row">
                 <div class="dl-main">
                   <span class="dl-name">macOS 公证版</span>
-                  <span class="dl-spec tabular" id="macSpec">v0.8.4 · Universal · Sparkle 2 在线更新 · 4.6 MB</span>
+                  <span class="dl-spec tabular" id="macSpec">v0.8.4 · Apple Silicon &amp; Intel · macOS 13.0+ · 解压即用 · 4.6 MB</span>
                 </div>
                 <span class="dl-arrow" aria-hidden="true">→</span>
               </a>
@@ -1525,7 +1541,7 @@
                 <div class="dl-main">
                   <span class="dl-name">iPhone / iPad 版</span>
                   <span class="ios-soon-tag">即将上线</span>
-                  <span class="dl-spec tabular">App Store 即将上架 · TestFlight 抢先公测 v0.8.2</span>
+                  <span class="dl-spec tabular">App Store 即将上架 · iOS 16.0+ · TestFlight 公测 v0.8.2</span>
                 </div>
                 <span class="dl-arrow" aria-hidden="true">→</span>
               </a>
@@ -1533,8 +1549,8 @@
 
               <a href="https://t.me/foxlaoytool" target="_blank" rel="noopener noreferrer" class="dl-row">
                 <div class="dl-main">
-                  <span class="dl-name">Android 离线版与更新通知</span>
-                  <span class="dl-spec tabular">Telegram 频道发布</span>
+                  <span class="dl-name">官方更新与内测发布频道</span>
+                  <span class="dl-spec tabular">Telegram t.me/foxlaoytool · Mac / iOS / Android 更新日志直推</span>
                 </div>
                 <span class="dl-arrow" aria-hidden="true">→</span>
               </a>
@@ -1554,11 +1570,12 @@
 
   <footer class="site-footer">
     <div class="frame-inner footer-bar">
-      <p>兔狲轻写 · 简洁、安全、本地、免费 —— 不用会员、没有广告、不上传</p>
+      <p>© 2026 兔狲轻写 TusunWriter · 简洁、安全、本地、免费 · 调用系统原生字体，不捆绑商业字体</p>
       <div class="footer-links">
         <a href="./privacy.html">隐私声明</a>
         <a href="./appcast.xml">Sparkle 更新源</a>
-        <a href="https://t.me/foxlaoytool" target="_blank" rel="noopener noreferrer">更新频道</a>
+        <a href="https://github.com/foxmuldery/tusun-writer-releases" target="_blank" rel="noopener noreferrer">版本发布与开源合规</a>
+        <a href="https://t.me/foxlaoytool" target="_blank" rel="noopener noreferrer">Telegram 发布频道</a>
       </div>
     </div>
   </footer>
@@ -2029,12 +2046,18 @@
       var tabButtons = document.querySelectorAll('.format-tab');
       var charButtons = document.querySelectorAll('.char-btn');
       var charFilterGroup = document.getElementById('charFilterGroup');
+      var charJumpNote = document.getElementById('charJumpNote');
       var holdPeekBtn = document.getElementById('holdPeekBtn');
       var rulerToggle = document.getElementById('rulerToggle');
 
 
       var currentMode = 'hw';
       var activeChar = 'all';
+      var charJumpIndex = { chen: 0, lu: 0 };
+      var CHAR_SCENES = {
+        chen: ['第 01 场（深夜书房）', '第 02 场（阳台）'],
+        lu: ['第 01 场（深夜书房）']
+      };
       var isHoldingMd = false;
       var rulerShortDrama = false;
 
@@ -2048,9 +2071,11 @@
 
       function renderSheet() {
         var mode = isHoldingMd ? 'md' : currentMode;
+        var disableCast = mode === 'md' || mode === 'note';
         sheetEl.classList.toggle('mode-md', mode === 'md');
-        charFilterGroup.style.opacity = mode === 'md' ? '0.35' : '1';
-        charFilterGroup.style.pointerEvents = mode === 'md' ? 'none' : 'auto';
+        charFilterGroup.style.opacity = disableCast ? '0.35' : '1';
+        charFilterGroup.style.pointerEvents = disableCast ? 'none' : 'auto';
+        if (charJumpNote && disableCast) charJumpNote.textContent = '';
 
 
         if (mode === 'hw') {
@@ -2088,6 +2113,16 @@
             '<div class="sheet-break"><span class="tabular">2.</span></div>',
             '<div class="scene-row"><span class="margin-num left tabular">02</span>外 阳台 - 黎明<span class="margin-num right tabular">02</span></div>',
             '<p class="action-line">△ 晨光落在桌面。文稿自动保存为纯本地明文，无广告，也不绑定任何云端。</p>'
+          ].join('');
+        } else if (mode === 'note') {
+          sheetBodyEl.innerHTML = [
+            '<div class="note-mode-wrap">',
+            '  <span class="note-tag">NOTE MODE · 纯净笔记模式（自动隐藏剧本格式栏与语音角色栏）</span>',
+            '  <h3>人物小传与分集大纲</h3>',
+            '  <p><strong>林默</strong>：习惯在深夜脱网写作的编剧，讨厌被弹窗和繁杂菜单打断思路，所有未定稿只愿留在自己的硬盘里。</p>',
+            '  <p><strong>苏砚</strong>：制片统筹，经常要在国内剧组审稿稿（A4 宋体全顶格）与海外合拍稿（好莱坞居中版式）之间来回交付。</p>',
+            '  <p>笔记模式回归传统洁净纸面，适合整理故事大纲、田调资料与人物小传；按文件自动记忆模式，随时可一键切回剧本排版。</p>',
+            '</div>'
           ].join('');
         } else {
           sheetBodyEl.innerHTML = [
@@ -2127,10 +2162,22 @@
 
       charButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          activeChar = btn.getAttribute('data-char');
+          var nextChar = btn.getAttribute('data-char');
+          activeChar = nextChar;
           charButtons.forEach(function (b) {
             b.classList.toggle('active', b === btn);
           });
+          if (charJumpNote) {
+            if (nextChar === 'all') {
+              charJumpNote.textContent = '';
+            } else {
+              var list = CHAR_SCENES[nextChar] || [];
+              var idx = charJumpIndex[nextChar] || 0;
+              var name = nextChar === 'chen' ? '林默' : '苏砚';
+              charJumpNote.textContent = '已定位「' + name + '」→ ' + list[idx % list.length] + (list.length > 1 ? '（再点切下一场）' : '');
+              charJumpIndex[nextChar] = (idx + 1) % Math.max(1, list.length);
+            }
+          }
           renderSheet();
         });
       });
@@ -2206,7 +2253,7 @@
             macRow.setAttribute('href', url);
           }
           heroVerMeta.textContent = ver + build + ' · APPLE NOTARIZED';
-          macSpec.textContent = ver + build + ' · Universal · ' + sizeMB;
+          macSpec.textContent = ver + build + ' · Apple Silicon & Intel · macOS 13.0+ · ' + sizeMB;
         })
         .catch(function () {});
     })();
