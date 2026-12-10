@@ -117,8 +117,8 @@
       --line-dark: rgba(255, 255, 255, 0.08);
       --line-dark-strong: rgba(255, 255, 255, 0.16);
       --ink-light: #F3F2EE;
-      --ink-muted: #8E9299;
-      --ink-dim: #5D6168;
+      --ink-muted: #9397A0;
+      --ink-dim: #7E838C;
 
       --paper-wall: #F4F2EE;
       --paper-sheet: #F6F3EC;
@@ -143,12 +143,53 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 84px;
       text-autospace: normal;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       background-color: var(--bg-obsidian);
       color: var(--ink-light);
       font-family: var(--font-sans);
+    }
+
+    section[id] { scroll-margin-top: 72px; }
+
+    .skip-link {
+      position: fixed;
+      top: -64px;
+      left: 16px;
+      z-index: 100;
+      padding: 10px 18px;
+      background: #141517;
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      transition: top 0.18s ease;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+      outline: 2px solid #F59E0B;
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid #F59E0B;
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .site-nav.on-paper :focus-visible,
+    .paper-zone :focus-visible,
+    .manuscript-sheet:not(.mode-md) :focus-visible,
+    .site-footer :focus-visible {
+      outline-color: #9A4230;
+    }
+
+    .manuscript-sheet.mode-md :focus-visible,
+    .paper-zone .download-band :focus-visible {
+      outline-color: #F59E0B;
     }
 
     body { overflow-x: hidden; line-height: 1.65; font-weight: 400; }
@@ -291,9 +332,31 @@
       width: 29.0039%;
       display: flex;
       justify-content: center;
+      align-items: center;
+      gap: 6px;
       z-index: 8;
       pointer-events: auto;
     }
+
+
+    .hero-pause-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 35px;
+      height: 35px;
+      background: rgba(11, 12, 14, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #C7C9CF;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+
+    .hero-pause-btn:hover { border-color: rgba(217, 119, 6, 0.55); color: #FFFFFF; }
+    .hero-pause-btn:active { transform: scale(0.95); }
+    .hero-pause-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 
     .hero-flip-pill {
       display: inline-flex;
@@ -897,7 +960,7 @@
 
     .sheet-body { font-family: var(--font-serif); font-size: 14.5px; line-height: 1.95; transition: opacity 0.22s ease; }
     .scene-row { position: relative; font-weight: 500; margin-bottom: 14px; letter-spacing: 0.03em; }
-    .margin-num { position: absolute; top: 1px; font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: #9A958B; letter-spacing: 0.02em; user-select: none; }
+    .margin-num { position: absolute; top: 1px; font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: #6E6960; letter-spacing: 0.02em; user-select: none; }
     .margin-num.left { left: -36px; }
     .margin-num.right { right: -36px; }
     .cast-line { font-size: 13.5px; color: #5C5851; margin-bottom: 18px; }
@@ -931,26 +994,26 @@
     .hw-dial { width: 68%; margin-inline: auto; text-align: left; }
 
     .md-pre { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.9; white-space: pre-wrap; word-break: break-word; }
-    .md-syn { color: #676D78; }
+    .md-syn { color: #838A96; }
     .md-head { color: #F3F2EE; font-weight: 500; }
-    .md-meta { color: #D97706; }
-    .md-note { color: #7C8492; font-style: italic; }
+    .md-meta { color: #F59E0B; }
+    .md-note { color: #8C94A3; font-style: italic; }
 
     .note-mode-wrap h3 { font-family: var(--font-serif); font-size: 18px; font-weight: 500; color: var(--paper-ink); margin-bottom: 16px; letter-spacing: 0.04em; }
     .note-mode-wrap p { font-size: 14px; line-height: 1.95; color: #2B2925; margin-bottom: 14px; }
-    .note-mode-wrap .note-tag { font-family: var(--font-mono); font-size: 11px; color: #8E897F; letter-spacing: 0.06em; margin-bottom: 18px; display: block; }
+    .note-mode-wrap .note-tag { font-family: var(--font-mono); font-size: 11px; color: #69645B; letter-spacing: 0.06em; margin-bottom: 18px; display: block; }
     .char-jump-note { width: 100%; margin-top: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: 0.03em; min-height: 16px; }
 
-    .sheet-break { margin: 26px 0 22px; border-top: 1px dashed rgba(28, 27, 25, 0.16); position: relative; }
-    .sheet-break span { position: absolute; right: 0; top: -10px; background: var(--paper-sheet); padding-left: 8px; font-family: var(--font-mono); font-size: 11px; color: #9A958B; }
+    .sheet-break { margin: 26px 0 22px; border-top: 1px dashed rgba(28, 27, 25, 0.20); position: relative; }
+    .sheet-break span { position: absolute; right: 0; top: -10px; background: var(--paper-sheet); padding-left: 8px; font-family: var(--font-mono); font-size: 11px; color: #6E6960; }
 
     .sheet-colophon {
       position: absolute; right: 28px; bottom: 22px;
-      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.03em; color: #8E897F; padding: 4px 8px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.03em; color: #69645B; padding: 6px 8px;
       transition: color 0.2s ease;
     }
 
-    .manuscript-sheet.mode-md .sheet-colophon { color: #6E7480; }
+    .manuscript-sheet.mode-md .sheet-colophon { color: #8C929E; }
     .sheet-colophon:hover { color: var(--accent); }
 
     .act-principles { background-color: var(--bg-obsidian); padding-block: clamp(72px, 9vw, 128px); border-top: 1px solid var(--line-dark); }
@@ -1203,9 +1266,10 @@
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">跳至正文内容</a>
   <header class="site-nav" id="siteNav">
     <div class="frame-inner nav-bar">
-      <a href="#top" class="brand" aria-label="兔狲轻写 首页">
+      <a href="#main-content" class="brand" aria-label="兔狲轻写 首页">
         <span>兔狲轻写</span>
         <span class="brand-dot" aria-hidden="true"></span>
       </a>
@@ -1218,7 +1282,7 @@
     </div>
   </header>
 
-  <main id="top">
+  <main id="main-content" tabindex="-1">
     <section class="hero" id="hero">
       <div class="hero-fallback" aria-hidden="true"></div>
       <div class="hero-stage-wrap" id="heroStageWrap">
@@ -1239,11 +1303,14 @@
             </picture>
           </div>
           <div class="hero-flip-bar">
-            <button type="button" class="hero-flip-pill" id="heroFlipBtn" title="点击立即翻页切换格式">
+            <button type="button" class="hero-flip-pill" id="heroFlipBtn" aria-label="切换首屏剧本预览版式：好莱坞居中与国产剧格式">
               <span class="hero-flip-dot" aria-hidden="true"></span>
               <span class="hero-flip-label active" id="heroLabelHw">好莱坞居中</span>
               <span class="hero-flip-sep" aria-hidden="true">⇄</span>
               <span class="hero-flip-label" id="heroLabelCn">国产剧格式</span>
+            </button>
+            <button type="button" class="hero-pause-btn" id="heroPauseBtn" aria-pressed="false" aria-label="暂停自动翻页" title="暂停 / 恢复自动翻页">
+              <svg id="heroPauseIcon" width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1.5" y="1" width="2.5" height="8" rx="0.5"/><rect x="6" y="1" width="2.5" height="8" rx="0.5"/></svg>
             </button>
           </div>
         </div>
@@ -1339,10 +1406,10 @@
               </div>
             </div>
             <div class="voice-slot-dock" role="group" aria-label="8 槽位语音快捷栏演示">
-              <button type="button" class="v-slot-btn" data-vslot="scene"><span class="v-slot-key">1</span>场景</button>
-              <button type="button" class="v-slot-btn" data-vslot="action"><span class="v-slot-key">2</span>动作</button>
-              <button type="button" class="v-slot-btn active" data-vslot="a"><span class="v-slot-key">A</span>林默</button>
-              <button type="button" class="v-slot-btn" data-vslot="b"><span class="v-slot-key">B</span>苏砚</button>
+              <button type="button" class="v-slot-btn" data-vslot="scene" aria-pressed="false"><span class="v-slot-key" aria-hidden="true">1</span>场景</button>
+              <button type="button" class="v-slot-btn" data-vslot="action" aria-pressed="false"><span class="v-slot-key" aria-hidden="true">2</span>动作</button>
+              <button type="button" class="v-slot-btn active" data-vslot="a" aria-pressed="true"><span class="v-slot-key" aria-hidden="true">A</span>林默</button>
+              <button type="button" class="v-slot-btn" data-vslot="b" aria-pressed="false"><span class="v-slot-key" aria-hidden="true">B</span>苏砚</button>
               <span class="v-slot-more">C–F 共 8 槽位</span>
             </div>
           </div>
@@ -1374,31 +1441,31 @@
             不需切换英文输复杂语法，按顺手的中文习惯直接落字，排版自动对齐。同一份标准 .md 明文，可在好莱坞居中、国产剧 A4 宋体与纯净笔记之间随心切换，导出 Word 与 PDF 一样干净。
           </p>
 
-          <div class="format-tabs" role="tablist" aria-label="剧本版式切换">
-            <button class="format-tab" role="tab" aria-selected="true" data-mode="hw">好莱坞居中</button>
-            <button class="format-tab" role="tab" aria-selected="false" data-mode="cn">国产剧 A4 宋体</button>
-            <button class="format-tab" role="tab" aria-selected="false" data-mode="note">纯净笔记</button>
-            <button class="format-tab" role="tab" aria-selected="false" data-mode="md">纯本地 .md</button>
+          <div class="format-tabs" role="tablist" aria-label="剧本版式与模式切换">
+            <button type="button" class="format-tab" id="tab-hw" role="tab" aria-selected="true" aria-controls="manuscriptSheet" tabindex="0" data-mode="hw">好莱坞居中</button>
+            <button type="button" class="format-tab" id="tab-cn" role="tab" aria-selected="false" aria-controls="manuscriptSheet" tabindex="-1" data-mode="cn">国产剧 A4 宋体</button>
+            <button type="button" class="format-tab" id="tab-note" role="tab" aria-selected="false" aria-controls="manuscriptSheet" tabindex="-1" data-mode="note">纯净笔记</button>
+            <button type="button" class="format-tab" id="tab-md" role="tab" aria-selected="false" aria-controls="manuscriptSheet" tabindex="-1" data-mode="md">纯本地 .md</button>
           </div>
 
           <div class="workbench-controls">
-            <div class="control-group" id="charFilterGroup">
+            <div class="control-group" id="charFilterGroup" role="group" aria-label="人物分场筛选与循环定位">
               <span>人物分场：</span>
-              <button class="char-btn active" data-char="all">全部</button>
-              <button class="char-btn" data-char="chen">林默 (2场)</button>
-              <button class="char-btn" data-char="lu">苏砚 (1场)</button>
+              <button type="button" class="char-btn active" data-char="all" aria-pressed="true">全部</button>
+              <button type="button" class="char-btn" data-char="chen" aria-pressed="false">林默 (2场)</button>
+              <button type="button" class="char-btn" data-char="lu" aria-pressed="false">苏砚 (1场)</button>
             </div>
-            <button class="hold-peek-btn" id="holdPeekBtn" title="按住透视底层 .md 明文">
+            <button type="button" class="hold-peek-btn" id="holdPeekBtn" aria-pressed="false" title="按住或按空格/回车透视底层 .md 明文">
               <span>[HOLD] 透视 .md 原稿</span>
             </button>
-            <div class="char-jump-note" id="charJumpNote" aria-live="polite"></div>
+            <div class="char-jump-note" id="charJumpNote" role="status" aria-live="polite" aria-atomic="true"></div>
           </div>
         </div>
 
         <div class="manuscript-stage reveal">
-          <article class="manuscript-sheet" id="manuscriptSheet" aria-live="polite">
+          <article class="manuscript-sheet" id="manuscriptSheet" role="tabpanel" aria-labelledby="tab-hw" aria-live="polite">
             <div class="sheet-body" id="sheetBody"></div>
-            <button class="sheet-colophon tabular" id="rulerToggle" title="点击切换长剧 / 微短剧场次字数">
+            <button type="button" class="sheet-colophon tabular" id="rulerToggle" aria-pressed="false" title="点击切换长剧 / 微短剧场次字数">
               长剧 · 第 1 集 · 18 场 · 9,600 字
             </button>
           </article>
@@ -1604,6 +1671,8 @@
       var heroStaticWebp = document.getElementById('heroStaticWebp');
       var heroCanvas = document.getElementById('heroCurlCanvas');
       var heroFlipBtn = document.getElementById('heroFlipBtn');
+      var heroPauseBtn = document.getElementById('heroPauseBtn');
+      var heroPauseIcon = document.getElementById('heroPauseIcon');
       var heroLabelHw = document.getElementById('heroLabelHw');
       var heroLabelCn = document.getElementById('heroLabelCn');
 
@@ -1623,6 +1692,7 @@
 
       var heroFormat = 'hw';
       var heroHovered = false;
+      var heroAutoPaused = false;
       var heroTimer = null;
       var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1639,6 +1709,9 @@
       function syncHeroLabels(mode) {
         if (heroLabelHw) heroLabelHw.classList.toggle('active', mode === 'hw');
         if (heroLabelCn) heroLabelCn.classList.toggle('active', mode === 'cn');
+        if (heroSheetSlot) {
+          heroSheetSlot.setAttribute('aria-label', '点击或按回车翻页切换剧本格式，当前：' + (mode === 'hw' ? '好莱坞居中' : '国产剧格式'));
+        }
       }
 
       // Clip rectangle [0..W, 0..H] to half-plane dot(P, n) >= sFold (keepPositive=true) or <= sFold
@@ -1890,9 +1963,9 @@
 
       function scheduleHeroFlip(delayMs) {
         clearTimeout(heroTimer);
-        if (reducedMotion) return;
+        if (reducedMotion || heroAutoPaused) return;
         heroTimer = setTimeout(function () {
-          if (!heroHovered && !document.hidden) {
+          if (!heroHovered && !heroAutoPaused && !document.hidden) {
             triggerHeroFlip();
           } else {
             scheduleHeroFlip(2000);
@@ -1984,6 +2057,23 @@
         heroFlipBtn.addEventListener('mouseleave', function () { heroHovered = false; ensureLoop(); });
         heroFlipBtn.addEventListener('click', function () { clearTimeout(heroTimer); triggerHeroFlip(); });
       }
+      if (heroPauseBtn) {
+        heroPauseBtn.addEventListener('click', function () {
+          heroAutoPaused = !heroAutoPaused;
+          heroPauseBtn.setAttribute('aria-pressed', heroAutoPaused ? 'true' : 'false');
+          heroPauseBtn.setAttribute('aria-label', heroAutoPaused ? '恢复自动翻页' : '暂停自动翻页');
+          if (heroPauseIcon) {
+            heroPauseIcon.innerHTML = heroAutoPaused
+              ? '<polygon points="2,1 9,5 2,9"/>'
+              : '<rect x="1.5" y="1" width="2.5" height="8" rx="0.5"/><rect x="6" y="1" width="2.5" height="8" rx="0.5"/>';
+          }
+          if (heroAutoPaused) {
+            clearTimeout(heroTimer);
+          } else {
+            scheduleHeroFlip(2400);
+          }
+        });
+      }
 
       // Deterministic frame preview hook for visual QC
       window.__renderCurlFrame = function (p) {
@@ -2040,8 +2130,12 @@
 
       voiceSlotBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          voiceSlotBtns.forEach(function (b) { b.classList.remove('active'); });
+          voiceSlotBtns.forEach(function (b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
           btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
           streamVoiceSample(btn.getAttribute('data-vslot'), false);
         });
       });
@@ -2164,13 +2258,31 @@
         }
       }
 
-      tabButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          currentMode = btn.getAttribute('data-mode');
-          tabButtons.forEach(function (b) {
-            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
-          });
-          renderSheet();
+      function activateTab(btn, moveFocus) {
+        currentMode = btn.getAttribute('data-mode');
+        tabButtons.forEach(function (b) {
+          var sel = b === btn;
+          b.setAttribute('aria-selected', sel ? 'true' : 'false');
+          b.setAttribute('tabindex', sel ? '0' : '-1');
+        });
+        if (sheetEl && btn.id) sheetEl.setAttribute('aria-labelledby', btn.id);
+        if (moveFocus) btn.focus();
+        renderSheet();
+      }
+
+      var tabListArr = Array.prototype.slice.call(tabButtons);
+      tabButtons.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () { activateTab(btn, false); });
+        btn.addEventListener('keydown', function (e) {
+          var nextIdx = -1;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabListArr.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabListArr.length) % tabListArr.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabListArr.length - 1;
+          if (nextIdx !== -1) {
+            e.preventDefault();
+            activateTab(tabListArr[nextIdx], true);
+          }
         });
       });
 
@@ -2179,7 +2291,9 @@
           var nextChar = btn.getAttribute('data-char');
           activeChar = nextChar;
           charButtons.forEach(function (b) {
-            b.classList.toggle('active', b === btn);
+            var active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
           });
           if (charJumpNote) {
             if (nextChar === 'all') {
@@ -2196,25 +2310,34 @@
         });
       });
 
+      function setHolding(active) {
+        isHoldingMd = active;
+        holdPeekBtn.classList.toggle('holding', active);
+        holdPeekBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        renderSheet();
+      }
       function startHold(e) {
         e.preventDefault();
-        isHoldingMd = true;
-        holdPeekBtn.classList.add('holding');
-        renderSheet();
+        setHolding(true);
       }
       function endHold() {
         if (!isHoldingMd) return;
-        isHoldingMd = false;
-        holdPeekBtn.classList.remove('holding');
-        renderSheet();
+        setHolding(false);
       }
       holdPeekBtn.addEventListener('pointerdown', startHold);
       window.addEventListener('pointerup', endHold);
       window.addEventListener('pointercancel', endHold);
       holdPeekBtn.addEventListener('pointerleave', endHold);
+      holdPeekBtn.addEventListener('keydown', function (e) {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          setHolding(!isHoldingMd);
+        }
+      });
 
       rulerToggle.addEventListener('click', function () {
         rulerShortDrama = !rulerShortDrama;
+        rulerToggle.setAttribute('aria-pressed', rulerShortDrama ? 'true' : 'false');
         rulerToggle.textContent = rulerShortDrama
           ? '微短剧 · 第 1 集 · 4 场 · 680 字'
           : '长剧 · 第 1 集 · 18 场 · 9,600 字';
@@ -2231,9 +2354,15 @@
         if (tipQrImg && !tipQrImg.getAttribute('src')) {
           tipQrImg.setAttribute('src', tipQrImg.getAttribute('data-src'));
         }
-        if (typeof tipDialog.showModal === 'function') tipDialog.showModal();
+        if (typeof tipDialog.showModal === 'function') {
+          tipDialog.showModal();
+          if (closeTipBtn) closeTipBtn.focus();
+        }
       });
       closeTipBtn.addEventListener('click', function () { tipDialog.close(); });
+      tipDialog.addEventListener('close', function () {
+        if (openTipBtn) openTipBtn.focus();
+      });
       tipDialog.addEventListener('click', function (e) {
         if (e.target === tipDialog) tipDialog.close();
       });

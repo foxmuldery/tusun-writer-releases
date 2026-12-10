@@ -33,6 +33,12 @@
       --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+    .skip-link {
+      position: fixed; top: -64px; left: 16px; z-index: 50;
+      padding: 8px 14px; background: var(--ink); color: #FFF; font-size: 13px; text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
     body {
       background: var(--paper);
       color: var(--ink);
@@ -64,7 +70,8 @@
   </style>
 </head>
 <body>
-  <main>
+  <a href="#main-content" class="skip-link">跳至隐私声明正文</a>
+  <main id="main-content" tabindex="-1">
     <a class="back" href="./index.html">← 返回兔狲轻写官网</a>
     <h1>兔狲轻写隐私政策</h1>
     <div class="updated">生效日期：2026 年 12 月 2 日 · 适用平台：macOS / iOS / iPadOS</div>
