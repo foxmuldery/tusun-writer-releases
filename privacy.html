@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no, email=no, address=no" />
   <title>隐私声明 — 兔狲轻写</title>
-  <meta name="description" content="《兔狲轻写》隐私声明：100% 本机离线，不设账号、不建第三方云端服务器、不上传或追踪你的任何剧本稿件。" />
+  <meta name="description" content="《兔狲轻写》隐私政策：纯本地离线写作，不设账号、不建第三方云端服务器、不上传或追踪你的任何剧本稿件与口述语音。" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#FCFBF8" />
   <link rel="canonical" href="https://writer.bianjuziyuan.com/privacy.html" />
@@ -16,11 +16,11 @@
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:url" content="https://writer.bianjuziyuan.com/privacy.html" />
   <meta property="og:title" content="隐私声明 — 兔狲轻写" />
-  <meta property="og:description" content="100% 本机离线，不设账号、不上传任何剧本稿件与口述台词。" />
+  <meta property="og:description" content="纯本地离线写作，不设账号、不上传任何剧本稿件与口述台词。" />
   <meta property="og:image" content="https://writer.bianjuziyuan.com/og-card.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="隐私声明 — 兔狲轻写" />
-  <meta name="twitter:description" content="100% 本机离线，不设账号、不上传任何剧本稿件与口述台词。" />
+  <meta name="twitter:description" content="纯本地离线写作，不设账号、不上传任何剧本稿件与口述台词。" />
   <meta name="twitter:image" content="https://writer.bianjuziyuan.com/og-card.jpg" />
   <style>
     :root {
@@ -76,30 +76,33 @@
   <main id="main-content" tabindex="-1">
     <a class="back" href="./index.html">← 返回兔狲轻写官网</a>
     <h1>兔狲轻写隐私政策</h1>
-    <div class="updated">生效日期：2026 年 12 月 2 日 · 适用平台：macOS / iOS / iPadOS</div>
+    <div class="updated">更新日期：2026 年 12 月 10 日 · 适用平台：macOS / iOS / iPadOS</div>
 
     <section>
-      <h2>1. 核心承诺：100% 本机离线，零数据收集</h2>
-      <p>《兔狲轻写》（TusunWriter）是一款本地优先的剧本与笔记写作工具。我们不设立账号体系，不运营第三方云端文稿服务器，也不收集、上传、分析或出售你的任何个人身份信息或创作稿件。</p>
+      <h2>1. 核心承诺：本地优先，零账号、零稿件上传</h2>
+      <p>《兔狲轻写》（TusunWriter）是一款本地优先的剧本与笔记写作工具。我们不设立账号体系，不运营第三方云端文稿服务器，不集成任何广告或统计追踪 SDK，也不收集、上传、分析或出售你的任何个人身份信息或创作稿件。</p>
     </section>
 
     <section>
       <h2>2. 文稿存储位置</h2>
-      <p>你创建和编辑的所有剧本、笔记、角色预设与导出文件（Markdown、Word、PDF）均仅保存在你自己的设备本地目录（或由你主动选择同步的系统 iCloud Drive 文件夹）中，应用开发者无法访问你的任何稿件。</p>
+      <p>你创建和编辑的所有剧本、笔记、角色预设与导出文件（Markdown、Word、PDF）均仅保存在你自己的设备本地目录（或由你主动选择同步的个人系统 iCloud Drive 文件夹）中，应用开发者无法访问你的任何稿件。</p>
     </section>
 
     <section>
-      <h2>3. 系统权限说明</h2>
+      <h2>3. 严格端侧离线语音与系统权限说明</h2>
       <ul>
-        <li><strong>麦克风与语音识别权限</strong>：仅在你主动开启「语音写作模式」时调用，优先使用 Apple 设备端侧语音识别，将你的口述实时转为正文文本；应用本身不录制、不留存也不上传任何音频文件。</li>
+        <li><strong>麦克风与语音识别权限</strong>：仅在你主动开启「语音写作模式」时调用，严格使用 Apple 设备端侧离线语音识别（<code>requiresOnDeviceRecognition</code>），绝不静默切换至云端服务器，也不录制、不留存、不上传任何音频文件。若当前设备未就绪离线听写模型，应用会停止录音并提示你继续使用键盘打字。</li>
         <li><strong>照片访问权限（可选）</strong>：仅在你主动为预设角色设置自定义头像时读取所选图片，头像仅保存在本机应用偏好设置中。</li>
-        <li><strong>本机偏好设置（UserDefaults）</strong>：仅用于保存你的角色槽位预设、文稿模式记忆及是否已阅读启动引导，不用于跨应用追踪。</li>
+        <li><strong>本机偏好设置与诊断日志</strong>：仅用于保存你的角色槽位预设、文稿模式与界面偏好；你主动导出的本地诊断日志仅记录系统环境与标准化错误码，严格脱敏，不包含任何剧本正文、文稿文件名或口述台词。</li>
       </ul>
     </section>
 
     <section>
-      <h2>4. 在线版本检测（仅 macOS 桌面版）</h2>
-      <p>macOS 桌面版在你手动点击「检查更新」时，仅向公开版本清单地址发起一次只读请求以比对最新版本号，不携带任何设备标识符或稿件数据。</p>
+      <h2>4. 联网行为边界（区分 iOS 与 macOS 官网独立版）</h2>
+      <ul>
+        <li><strong>iOS / iPadOS 版（App Store）</strong>：完全不发起任何自有网络请求，100% 离线运行。</li>
+        <li><strong>macOS 官网独立分发版</strong>：内置 Sparkle 2 更新组件，会在启动后按设定周期或在你手动点击「检查更新」时，向公开只读更新清单（<code>appcast.xml</code>）查询新版本信息，不携带任何设备唯一标识符或稿件数据；另外，仅当你主动切换并下载本机 Whisper 离线语音模型时，才会从公开模型仓库拉取模型文件至本机目录，下载完成后推理全程离线。</li>
+      </ul>
     </section>
 
     <section>
