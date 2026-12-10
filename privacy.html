@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no, email=no, address=no" />
   <title>隐私声明 — 兔狲轻写</title>
   <meta name="description" content="《兔狲轻写》隐私声明：100% 本机离线，不设账号、不建第三方云端服务器、不上传或追踪你的任何剧本稿件。" />
   <meta name="robots" content="index, follow" />
@@ -33,6 +34,7 @@
       --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
     .skip-link {
       position: fixed; top: -64px; left: 16px; z-index: 50;
@@ -44,7 +46,7 @@
       color: var(--ink);
       font-family: var(--sans);
       line-height: 1.8;
-      padding: 48px 24px 72px;
+      padding: calc(48px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-right, 0px)) calc(72px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px));
     }
     main { max-width: 720px; margin: 0 auto; }
     .back {
