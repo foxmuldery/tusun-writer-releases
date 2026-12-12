@@ -1279,7 +1279,23 @@
       .syntax-cell { border-bottom: 1px solid var(--line-dark); padding: 14px 12px; }
       .syntax-cell:nth-child(3n) { border-right: none; }
       .syntax-cell:nth-child(3n+1) { padding-left: 0; }
-      .hero-paper-prop, .hero-flip-bar { display: none; }
+      .hero-paper-prop { display: none; }
+      .hero-grid { padding-bottom: 84px; }
+      .hero-flip-bar {
+        position: static;
+        left: auto;
+        top: auto;
+        width: auto;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        margin-top: 20px;
+        z-index: auto;
+      }
+      .hero-flip-pill {
+        min-height: 40px;
+        padding: 8px 16px;
+      }
+      .hero-pause-btn { display: none; }
       .hero-vignette {
         background: linear-gradient(180deg, rgba(11, 12, 14, 0.85) 0%, rgba(11, 12, 14, 0.94) 100%);
       }
@@ -1763,6 +1779,27 @@
       var heroPauseIcon = document.getElementById('heroPauseIcon');
       var heroLabelHw = document.getElementById('heroLabelHw');
       var heroLabelCn = document.getElementById('heroLabelCn');
+      var heroFlipBar = document.querySelector('.hero-flip-bar');
+      var heroStageCover = document.querySelector('.hero-stage-cover');
+      var heroCopyEl = document.querySelector('.hero-copy');
+      var compactFlipMq = window.matchMedia ? window.matchMedia('(max-width: 960px)') : null;
+
+      function syncHeroFlipBarPlacement() {
+        if (!heroFlipBar || !heroStageCover || !heroCopyEl) return;
+        var isNarrow = compactFlipMq ? compactFlipMq.matches : window.innerWidth <= 960;
+        var targetParent = isNarrow ? heroCopyEl : heroStageCover;
+        if (heroFlipBar.parentNode !== targetParent) {
+          targetParent.appendChild(heroFlipBar);
+        }
+      }
+      syncHeroFlipBarPlacement();
+      if (compactFlipMq) {
+        if (typeof compactFlipMq.addEventListener === 'function') {
+          compactFlipMq.addEventListener('change', syncHeroFlipBarPlacement);
+        } else if (typeof compactFlipMq.addListener === 'function') {
+          compactFlipMq.addListener(syncHeroFlipBarPlacement);
+        }
+      }
 
       var SHEET_W = 594;
       var SHEET_H = 792;
