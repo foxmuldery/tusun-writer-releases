@@ -55,10 +55,10 @@
         "applicationCategory": "UtilitiesApplication",
         "applicationSubCategory": "Screenwriting Software",
         "operatingSystem": "macOS 13.0+, iOS 16.0+, iPadOS 16.0+",
-        "softwareVersion": "0.8.5",
+        "softwareVersion": "0.8.6",
         "inLanguage": "zh-CN",
         "url": "https://writer.bianjuziyuan.com/",
-        "downloadUrl": "https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.5-b17-macOS.zip",
+        "downloadUrl": "https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.6-b18-macOS.zip",
         "image": "https://writer.bianjuziyuan.com/og-card.jpg",
         "screenshot": "https://writer.bianjuziyuan.com/og-card.jpg",
         "isAccessibleForFree": true,
@@ -1463,7 +1463,7 @@
               <span>App Store 免费下载（iPhone / iPad）</span>
               <span class="arrow" aria-hidden="true">→</span>
             </a>
-            <a href="#workbench" class="hero-meta-link tabular" id="heroVersionMeta">v0.8.5 · APPLE NOTARIZED</a>
+            <a href="#workbench" class="hero-meta-link tabular" id="heroVersionMeta">v0.8.6 · APPLE NOTARIZED</a>
           </div>
           <a href="#download" class="hero-ios-soon ios-pending-only">
             <span class="ios-soon-tag">iOS 即将上线</span>
@@ -1708,10 +1708,10 @@
             </div>
 
             <div class="plate-right">
-              <a id="macDownloadRow" href="https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.5-b17-macOS.zip" class="dl-row">
+              <a id="macDownloadRow" href="https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.6-b18-macOS.zip" class="dl-row">
                 <div class="dl-main">
                   <span class="dl-name">Mac 公证版</span>
-                  <span class="dl-spec tabular" id="macSpec">v0.8.5 · Apple Silicon &amp; Intel · macOS 13.0+ · 解压即用 · 4.6 MB</span>
+                  <span class="dl-spec tabular" id="macSpec">v0.8.6 · Apple Silicon &amp; Intel · macOS 13.0+ · 解压即用 · 4.6 MB</span>
                 </div>
                 <span class="dl-arrow" aria-hidden="true">→</span>
               </a>
@@ -2650,7 +2650,7 @@
       var closeWxGuideBtn = document.getElementById('closeWxGuideModal');
       var wxCopyUrlBtn = document.getElementById('wxCopyUrlBtn');
       var wxCopyStatus = document.getElementById('wxCopyStatus');
-      var pendingDownloadHref = 'https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.5-b17-macOS.zip';
+      var pendingDownloadHref = 'https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.6-b18-macOS.zip';
 
       if (closeWxGuideBtn) {
         closeWxGuideBtn.addEventListener('click', function () { closeModalDialog(wxGuideDialog); });
@@ -2717,7 +2717,7 @@
         .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (data) {
           if (!data) return;
-          var ver = data.version ? ('v' + String(data.version).replace(/^v/i, '')) : 'v0.8.5';
+          var ver = data.version ? ('v' + String(data.version).replace(/^v/i, '')) : 'v0.8.6';
           var build = data.build ? (' Build ' + data.build) : '';
 
           var url = data.download_url || data.url || (data.mac && data.mac.url);

@@ -6,14 +6,14 @@
     <description>兔狲轻写（TusunWriter）macOS 应用内自动更新源</description>
     <language>zh-CN</language>
     <item>
-      <title>兔狲轻写 v0.8.5 (Build 17)</title>
+      <title>兔狲轻写 v0.8.6 (Build 18)</title>
       <link>https://writer.bianjuziyuan.com/</link>
-      <sparkle:version>17</sparkle:version>
-      <sparkle:shortVersionString>0.8.5</sparkle:shortVersionString>
+      <sparkle:version>18</sparkle:version>
+      <sparkle:shortVersionString>0.8.6</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <pubDate>Tue, 15 Dec 2026 12:11:41 GMT</pubDate>
-      <description><![CDATA[<h3>兔狲轻写 v0.8.5（Build 17）</h3><ul><li>在长剧本中间增删几个字，后面的场次不再跟着整篇刷新。</li><li>中式排版会保留人物行的间距，围读时改了角色名，台词高亮也会随之更新。</li><li>调整了语音写戏快捷键的绘制，减少重复计算。</li></ul>]]></description>
-      <enclosure url="https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.5-b17-macOS.zip" length="4829257" type="application/octet-stream" sparkle:edSignature="gGUuxuXtf3qpGjjZlcA0OoOCbk/T1cu892RKuW3MwX+i/cfHMHF/0SuLHqIueautz/cOIEdP3YAIH1Bl0PuLCQ==" />
+      <pubDate>Tue, 15 Dec 2026 15:22:32 GMT</pubDate>
+      <description><![CDATA[<h3>兔狲轻写 v0.8.6（Build 18）</h3><ul><li>长剧本编辑时，减少中式排版和场次索引的重复计算。</li><li>修复双页选字时可能出现的闪退。切换工具栏后，输入仍留在原来选中的位置，左右页都能带动连续滚动。</li><li>听写中的文字先显示在语音栏。手动输入或恢复旧稿时，未定稿的内容不会覆盖正文。</li><li>修复复杂场号读回不完整的问题，支持从访达和文稿列表打开 Fountain 文件。</li></ul>]]></description>
+      <enclosure url="https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.6-b18-macOS.zip" length="4853288" type="application/octet-stream" sparkle:edSignature="Cc5EMCnSV/ygOFQG5WjTYtwZJepBZ9i9vU819KJZQnrqPx282AaW5fR6KGTNYNYAabb1BPtd2euHSSEMRHJaDA==" />
     </item>
   </channel>
 </rss>
