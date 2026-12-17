@@ -76,7 +76,7 @@
   <main id="main-content" tabindex="-1">
     <a class="back" href="./index.html">← 返回兔狲轻写官网</a>
     <h1>兔狲轻写隐私政策</h1>
-    <div class="updated">更新日期：2026 年 12 月 10 日 · 适用平台：macOS / iOS / iPadOS</div>
+    <div class="updated">更新日期：2026 年 12 月 18 日 · 适用平台：macOS / iOS / iPadOS / Android</div>
 
     <section>
       <h2>1. 核心承诺：本地优先，零账号、零稿件上传</h2>
@@ -85,22 +85,24 @@
 
     <section>
       <h2>2. 文稿存储位置</h2>
-      <p>你创建和编辑的所有剧本、笔记、角色预设与导出文件（Markdown、Word、PDF）均仅保存在你自己的设备本地目录（或由你主动选择同步的个人系统 iCloud Drive 文件夹）中，应用开发者无法访问你的任何稿件。</p>
+      <p>你创建和编辑的所有剧本、笔记、角色预设与导出文件（Markdown、Word、PDF）均仅保存在你自己的设备本地目录（或由你主动选择同步的个人系统 iCloud Drive / 本地导出目录）中，应用开发者无法访问你的任何稿件。</p>
     </section>
 
     <section>
       <h2>3. 严格端侧离线语音与系统权限说明</h2>
       <ul>
-        <li><strong>麦克风与语音识别权限</strong>：仅在你主动开启「语音写作模式」时调用，严格使用 Apple 设备端侧离线语音识别（<code>requiresOnDeviceRecognition</code>），绝不静默切换至云端服务器，也不录制、不留存、不上传任何音频文件。若当前设备未就绪离线听写模型，应用会停止录音并提示你继续使用键盘打字。</li>
-        <li><strong>照片访问权限（可选）</strong>：仅在你主动为预设角色设置自定义头像时读取所选图片，头像仅保存在本机应用偏好设置中。</li>
-        <li><strong>本机偏好设置与诊断日志</strong>：仅用于保存你的角色槽位预设、文稿模式与界面偏好；你主动导出的本地诊断日志仅记录系统环境与标准化错误码，严格脱敏，不包含任何剧本正文、文稿文件名或口述台词。</li>
+        <li><strong>麦克风与语音识别权限</strong>：仅在你主动开启「语音写作模式」时调用，严格使用设备端侧离线语音识别（Apple <code>requiresOnDeviceRecognition</code> / Android 端侧语音识别接口），绝不静默切换至云端服务器，也不录制、不留存、不上传任何音频文件。若当前设备未就绪离线听写模型，应用会停止录音并提示你继续使用键盘打字。</li>
+        <li><strong>照片与文件访问权限（可选）</strong>：仅在你主动为预设角色设置自定义头像或手动导入、导出文稿时读取你选定的单个文件，数据仅保存在本机应用目录或偏好设置中。</li>
+        <li><strong>本机偏好设置与诊断日志</strong>：仅用于保存你的角色槽位预设、文稿模式与界面偏好；你主动导出的本地诊断日志仅记录系统环境与标准化错误码，严格脱敏，不包含任何剧本正文、文稿文件名、原始路径或口述台词。</li>
       </ul>
     </section>
 
     <section>
-      <h2>4. 联网行为边界（区分 iOS 与 macOS 官网独立版）</h2>
+      <h2>4. 联网行为边界（区分商店版与官网独立分发版）</h2>
       <ul>
         <li><strong>iOS / iPadOS 版（App Store）</strong>：完全不发起任何自有网络请求，100% 离线运行。</li>
+        <li><strong>Android 版（Google Play）</strong>：未声明网络访问权限（<code>INTERNET</code>）与安装权限，完全不发起任何网络请求，100% 离线运行。</li>
+        <li><strong>Android 官网独立分发版（Direct APK）</strong>：仅在你手动点击「检查更新」或按设定周期检查新版本时，通过固定 HTTPS 白名单拉取经 ECDSA P-256 签名校验的公开只读更新清单（<code>latest-android.json</code> / <code>.sig</code>），并在你确认下载后核验完整安装包 SHA-256 与官方签名证书指纹；不携带任何设备唯一标识符、稿件数据或本地路径。</li>
         <li><strong>macOS 官网独立分发版</strong>：内置 Sparkle 2 更新组件，会在启动后按设定周期或在你手动点击「检查更新」时，向公开只读更新清单（<code>appcast.xml</code>）查询新版本信息，不携带任何设备唯一标识符或稿件数据；另外，仅当你主动切换并下载本机 Whisper 离线语音模型时，才会从公开模型仓库拉取模型文件至本机目录，下载完成后推理全程离线。</li>
       </ul>
     </section>

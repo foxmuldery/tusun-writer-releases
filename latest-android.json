@@ -1,0 +1,19 @@
+{
+  "schema": "tusun.android.ota",
+  "schemaVersion": 1,
+  "channel": "direct",
+  "applicationId": "com.tusun.writer",
+  "versionName": "1.0.0",
+  "versionCode": 4,
+  "minSdk": 26,
+  "releaseDate": "2026-12-17",
+  "notes": "兔狲轻写 Android 1.0.0 正式版：原生中式剧本排版、离线写作、本地语音口述与官网版应用内热更新。",
+  "apkUrl": "https://writer.bianjuziyuan.com/tusun-writer-android-1.0.0-b4.apk",
+  "apkMirrorUrls": [
+    "https://github.com/foxmuldery/tusun-writer-releases/raw/main/tusun-writer-android-1.0.0-b4.apk"
+  ],
+  "apkSizeBytes": 11100906,
+  "apkSha256": "24be2098efaccecf3e48def5c4a64de82548ae0063113270a9cad780e505b3af",
+  "signerSha256": "877c996b6629bd1d267a88abca62ce3d035ebadeff8716307cd3f2ee48d81cdb",
+  "mandatory": false
+}
