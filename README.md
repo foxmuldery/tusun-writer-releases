@@ -30,6 +30,8 @@
   - **iOS / iPadOS**：纯 Swift 与 Apple 原生框架，零第三方商业/广告/统计 SDK
   - **Android**：Kotlin Standard Library / AndroidX / Jetpack Compose & Material 3 / Material Icons (Apache 2.0)
 
+- **设计灵感与开源社区致谢**：《兔狲轻写》全部代码与排版引擎均为独立构建，不包含下列项目源码；在极简纸墨美学与纯本地 Markdown 写作理念上，深受开源项目 [妙言（MiaoYan）](https://github.com/tw93/MiaoYan) 等优秀写作工具启发，特此致谢。
+
 完整许可声明请参阅 [legal.html](https://writer.bianjuziyuan.com/legal.html)。
 
 ---
