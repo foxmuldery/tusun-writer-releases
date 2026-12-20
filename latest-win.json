@@ -1,0 +1,9 @@
+{
+  "version": "0.8.6",
+  "build": 23,
+  "title": "兔狲轻写 v0.8.6",
+  "notes": "Windows Build 23：含应用内热更新（NSIS 安装版）。",
+  "url": "https://foxlaoy-public-ota.tos-cn-beijing.volces.com/tusun-writer/ota/v0.8.6-b23/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.6-b23-Setup-x64.exe",
+  "size_bytes": 93584107,
+  "sha256": "17acf1277f69de29b181f1442459048847a6b18d65c1a4376cfe6278da220295"
+}
