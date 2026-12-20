@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no, email=no, address=no" />
+  <title>版权、版本发布与开源合规 — 兔狲轻写</title>
+  <meta name="description" content="《兔狲轻写》版权归属声明、零商业字体合规、Mac / Windows / iOS / Android 官方发布与 SHA-256 校验、第三方开源组件许可及意见反馈渠道。" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FCFBF8" />
+  <link rel="canonical" href="https://writer.bianjuziyuan.com/legal.html" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="兔狲轻写 TusunWriter" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://writer.bianjuziyuan.com/legal.html" />
+  <meta property="og:title" content="版权、版本发布与开源合规 — 兔狲轻写" />
+  <meta property="og:description" content="版权归属、字体合规、四端官方发布校验、开源组件许可清单与意见反馈渠道。" />
+  <meta property="og:image" content="https://writer.bianjuziyuan.com/og-card.jpg" />
+  <style>
+    :root {
+      --paper: #FCFBF8;
+      --card: #FDFCFA;
+      --ink: #2A2826;
+      --ink-2: #635B53;
+      --ink-3: #857C73;
+      --accent: #9A4230;
+      --border: #ECE7DE;
+      --code-bg: #F5F1E9;
+      --serif: "Songti SC", "STSong", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+    .skip-link {
+      position: fixed; top: -64px; left: 16px; z-index: 50;
+      padding: 8px 14px; background: var(--ink); color: #FFF; font-size: 13px; text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.8;
+      padding: calc(48px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-right, 0px)) calc(72px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px));
+    }
+    main { max-width: 780px; margin: 0 auto; }
+    .top-nav {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 24px;
+    }
+    .back, .sub-link {
+      font-size: 13.5px; color: var(--accent); text-decoration: none;
+    }
+    .back:hover, .sub-link:hover { text-decoration: underline; }
+    .nav-right { display: flex; gap: 16px; }
+    h1 { font-family: var(--serif); font-size: clamp(26px, 4vw, 32px); font-weight: 500; margin-bottom: 8px; }
+    .updated { font-size: 13px; color: var(--ink-2); margin-bottom: 28px; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+    }
+    h2 { font-size: 17px; margin-bottom: 12px; color: var(--ink); font-weight: 600; }
+    h3 { font-size: 14.5px; margin: 16px 0 8px; color: var(--ink); font-weight: 600; }
+    h3:first-of-type { margin-top: 4px; }
+    p, li { font-size: 14.5px; color: var(--ink-2); }
+    p + p { margin-top: 8px; }
+    ul { padding-left: 20px; margin-top: 6px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--ink);
+      word-break: break-all;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table {
+      width: 100%; border-collapse: collapse; font-size: 13.5px;
+      min-width: 560px;
+    }
+    th, td {
+      text-align: left; padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink-2);
+    }
+    th { color: var(--ink); font-weight: 600; background: #F8F5EE; }
+    .sha {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
+      word-break: break-all;
+      display: block;
+      margin-top: 3px;
+    }
+    .code-block {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--ink);
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .license-text {
+      margin-top: 8px;
+      padding: 14px 16px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--ink-2);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .contact-card {
+      display: block;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--paper);
+      text-decoration: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .contact-card:hover {
+      border-color: var(--accent);
+      background: #FFFDF9;
+      text-decoration: none;
+    }
+    .contact-label {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-bottom: 4px;
+    }
+    .contact-value {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .contact-note {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin-top: 4px;
+      line-height: 1.6;
+    }
+    footer {
+      margin-top: 28px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+      text-align: center;
+    }
+    @media (max-width: 560px) {
+      section { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳至正文</a>
+  <main id="main-content" tabindex="-1">
+    <div class="top-nav">
+      <a class="back" href="./index.html">← 返回兔狲轻写官网</a>
+      <div class="nav-right">
+        <a class="sub-link" href="./privacy.html">隐私声明</a>
+        <a class="sub-link" href="#contact">意见反馈</a>
+      </div>
+    </div>
+
+    <h1>版权、版本发布与开源合规</h1>
+    <div class="updated">更新日期：2026 年 12 月 20 日 · 适用平台：macOS / Windows / iOS / iPadOS / Android</div>
+
+    <section id="copyright">
+      <h2>1. 软件版权与创作归属</h2>
+      <ul>
+        <li><strong>软件版权</strong>：《兔狲轻写》（TusunWriter）软件本体、图标、排版引擎与官网文档版权归 <strong>兔狲轻写团队（Foxlaoy Lab）</strong> 所有（© 2026，保留所有权利）。</li>
+        <li><strong>用户作品 100% 归用户本人所有</strong>：你使用本软件创作的所有剧本、大纲、人物小传与笔记内容，其著作权及一切商业与非商业使用权利完全归你本人所有；软件不主张任何作品权利，不上传稿件，不用于任何模型训练。</li>
+        <li><strong>永久免费承诺</strong>：本软件核心功能无内购、免注册、无上传、无广告、永久免费。官网提供的「自愿赞赏」仅为支持持续维护，不绑定账号、不解锁隐藏功能。</li>
+        <li><strong>允许与禁止</strong>：欢迎个人及影视团队免费用于日常与商业剧本创作；未经授权不得反编译篡改安装包后以「兔狲轻写」名义二次打包分发或捆绑推广软件。</li>
+      </ul>
+    </section>
+
+    <section id="fonts">
+      <h2>2. 字体与图标版权合规</h2>
+      <ul>
+        <li><strong>零商业字体捆绑</strong>：四端安装包均<strong>不内置、不再分发</strong>任何第三方商业字体文件，避免创作者在稿件交付环节产生字体版权顾虑。</li>
+        <li><strong>仅调用操作系统预装字体</strong>：macOS / iOS 调用系统预装 <code>Songti SC</code> / <code>STSongti-SC</code>、<code>PingFang SC</code> 与系统等宽字体；Windows 调用系统预装宋体（<code>SimSun</code> / <code>NSimSun</code>）、微软雅黑与等宽字体；Android 调用系统预装字体。</li>
+        <li><strong>导出文件合规</strong>：导出 Word（<code>.docx</code>）时仅声明系统通用字体名，不嵌入字体二进制；导出 PDF 时由本机操作系统排版引擎按系统授权规则处理字形子集。</li>
+        <li><strong>界面图标许可</strong>：macOS / iOS 仅使用 Apple 官方 SF Symbols；Android 使用 Apache License 2.0 授权的 Material Icons；Windows 使用 ISC 授权的 Lucide 开源矢量图标。</li>
+      </ul>
+    </section>
+
+    <section id="releases">
+      <h2>3. 官方发布渠道、更新清单与 SHA-256 校验</h2>
+      <p>所有官网独立分发版本均提供公开只读更新清单与完整性校验。你也可以在公开仓库 <a href="https://github.com/foxmuldery/tusun-writer-releases" target="_blank" rel="noopener noreferrer">foxmuldery/tusun-writer-releases</a> 查看历史发布文件。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>平台</th>
+              <th>当前正式版</th>
+              <th>校验机制与公开清单</th>
+              <th>当前安装包 SHA-256</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>macOS 公证版</strong></td>
+              <td>v0.8.6<br />Build 18</td>
+              <td>Apple 开发者签名与公证；Sparkle 2 EdDSA 验签更新（<a href="./appcast.xml">appcast.xml</a> · <a href="./latest.json">latest.json</a>）</td>
+              <td><code>兔狲轻写-0.8.6-b18-macOS.zip</code><span class="sha">9aa72490afb96a305a3f6c44e27b06d4976cee06d4a36f34dd416786c73ee9a8</span></td>
+            </tr>
+            <tr>
+              <td><strong>Windows 安装版（x64）</strong></td>
+              <td>v0.8.6<br />Build 23</td>
+              <td>火山引擎北京对象存储主源 + 官网备用源（<a href="./latest-win.json">latest-win.json</a>）；应用内 HTTPS 白名单与 SHA-256 校验</td>
+              <td><code>兔狲轻写-0.8.6-b23-Setup-x64.exe</code><span class="sha">17acf1277f69de29b181f1442459048847a6b18d65c1a4376cfe6278da220295</span></td>
+            </tr>
+            <tr>
+              <td><strong>iPhone / iPad</strong></td>
+              <td>v1.0</td>
+              <td><a href="https://apps.apple.com/app/id6841892290" target="_blank" rel="noopener noreferrer">App Store 官方分发</a>，100% 离线零网络请求</td>
+              <td>由 Apple App Store 签名与完整性校验</td>
+            </tr>
+            <tr>
+              <td><strong>Android 官网版（APK）</strong></td>
+              <td>v1.0.0<br />Build 4</td>
+              <td>官网清单与 ECDSA P-256 签名校验（<a href="./latest-android.json">latest-android.json</a> · <a href="./latest-android.json.sig">.sig</a>）及签名证书指纹核验</td>
+              <td><code>tusun-writer-android-1.0.0-b4.apk</code><span class="sha">24be2098efaccecf3e48def5c4a64de82548ae0063113270a9cad780e505b3af</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="code-block"># macOS / Linux 本机核验 SHA-256
+shasum -a 256 兔狲轻写-0.8.6-b18-macOS.zip
+
+# Windows PowerShell 本机核验 SHA-256
+Get-FileHash -Algorithm SHA256 .\兔狲轻写-0.8.6-b23-Setup-x64.exe</div>
+    </section>
+
+    <section id="opensource">
+      <h2>4. 各平台第三方开源组件与模型许可</h2>
+      <p>《兔狲轻写》在各平台使用了以下优秀开源组件与公开模型，特此致谢并严格遵循其各自开源协议：</p>
+
+      <h3>macOS 版</h3>
+      <ul>
+        <li><a href="https://github.com/sparkle-project/Sparkle" target="_blank" rel="noopener noreferrer">Sparkle</a>（v2.10.1）— Sparkle Project · <code>MIT License</code></li>
+        <li><a href="https://github.com/argmaxinc/WhisperKit" target="_blank" rel="noopener noreferrer">WhisperKit</a>（v0.18.0）— Argmax, Inc. · <code>MIT License</code></li>
+        <li><a href="https://github.com/huggingface/swift-transformers" target="_blank" rel="noopener noreferrer">swift-transformers</a>（v1.1.9）— Hugging Face · <code>Apache License 2.0</code></li>
+        <li><a href="https://github.com/huggingface/swift-jinja" target="_blank" rel="noopener noreferrer">swift-jinja</a>（v2.5.2）— Hugging Face · <code>Apache License 2.0</code></li>
+        <li><a href="https://github.com/apple/swift-argument-parser" target="_blank" rel="noopener noreferrer">swift-argument-parser</a>（v1.8.2）— Apple Inc. · <code>Apache License 2.0</code></li>
+        <li><a href="https://github.com/apple/swift-collections" target="_blank" rel="noopener noreferrer">swift-collections</a>（v1.7.7）— Apple Inc. · <code>Apache License 2.0</code></li>
+        <li><a href="https://github.com/apple/swift-crypto" target="_blank" rel="noopener noreferrer">swift-crypto</a>（v4.5.2）— Apple Inc. · <code>Apache License 2.0</code></li>
+        <li><a href="https://github.com/apple/swift-asn1" target="_blank" rel="noopener noreferrer">swift-asn1</a>（v1.7.6）— Apple Inc. · <code>Apache License 2.0</code></li>
+        <li><a href="https://github.com/ibireme/yyjson" target="_blank" rel="noopener noreferrer">yyjson</a>（v0.12.0）— YaoYuan (ibireme) · <code>MIT License</code></li>
+        <li>OpenAI Whisper 语音识别模型（Small / Large-v3 Turbo）· <code>MIT License</code>（安装包不内置权重，仅在用户主动切换时由本机按需下载并离线运行）</li>
+      </ul>
+
+      <h3>Windows 桌面版</h3>
+      <ul>
+        <li><a href="https://github.com/electron/electron" target="_blank" rel="noopener noreferrer">Electron</a> — OpenJS Foundation · <code>MIT License</code></li>
+        <li><a href="https://codemirror.net/" target="_blank" rel="noopener noreferrer">CodeMirror 6</a> — Marijn Haverbeke &amp; Contributors · <code>MIT License</code></li>
+        <li><a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer">Lucide Icons</a> — Lucide Contributors · <code>ISC License</code></li>
+        <li><a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener noreferrer">whisper.cpp</a> — Georgi Gerganov · <code>MIT License</code>（可选离线高精度语音引擎，按需本地调用）</li>
+        <li>OpenAI Whisper 语音识别模型（Small / Large-v3 Turbo）· <code>MIT License</code>（安装包不内置权重，仅在用户主动下载后于本机离线运行）</li>
+      </ul>
+
+      <h3>iOS / iPadOS 版</h3>
+      <ul>
+        <li>100% 纯 Swift 与 Apple 原生系统框架（SwiftUI、UIKit、AVFoundation、Speech、UniformTypeIdentifiers）构建，未集成任何第三方商业 SDK、广告 SDK 或数据追踪 SDK。</li>
+      </ul>
+
+      <h3>Android 版</h3>
+      <ul>
+        <li>Kotlin Standard Library — JetBrains s.r.o. · <code>Apache License 2.0</code></li>
+        <li>AndroidX Core / Activity / Lifecycle / DocumentFile — Google LLC · <code>Apache License 2.0</code></li>
+        <li>Jetpack Compose UI、Material 3 &amp; Material Icons — Google LLC · <code>Apache License 2.0</code></li>
+      </ul>
+    </section>
+
+    <section id="licenses">
+      <h2>5. MIT / ISC / Apache 2.0 通用许可声明</h2>
+      <p>适用于上述 MIT / ISC 许可开源组件：</p>
+      <div class="license-text">Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, subject to the above copyright notice and this permission notice being included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.</div>
+      <p style="margin-top:14px;">适用于上述 Apache License 2.0 许可开源组件：</p>
+      <div class="license-text">Licensed under the Apache License, Version 2.0 (the "License"); you may not use these components except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0. Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND.</div>
+    </section>
+
+    <section id="contact">
+      <h2>6. 意见反馈与联系方式</h2>
+      <p>无论你在使用中遇到排版导出问题、有顺手的功能建议，还是需要核对版权与开源合规事项，都可以通过以下方式直接联系我们：</p>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:foxlaoylab@gmail.com?subject=%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99%E6%84%8F%E8%A7%81%E5%8F%8D%E9%A6%88">
+          <span class="contact-label">邮件反馈（推荐）</span>
+          <span class="contact-value">foxlaoylab@gmail.com</span>
+          <span class="contact-note">支持附带应用内导出的脱敏诊断日志（日志不含任何剧本正文或文件名）</span>
+        </a>
+        <a class="contact-card" href="https://github.com/foxmuldery/tusun-writer-releases/issues" target="_blank" rel="noopener noreferrer">
+          <span class="contact-label">问题追踪与建议</span>
+          <span class="contact-value">GitHub Issues</span>
+          <span class="contact-note">公开提交 Bug 报告、格式兼容需求或新功能建议</span>
+        </a>
+        <a class="contact-card" href="https://t.me/foxlaoytool" target="_blank" rel="noopener noreferrer">
+          <span class="contact-label">版本更新直推</span>
+          <span class="contact-value">t.me/foxlaoytool</span>
+          <span class="contact-note">Telegram 官方发布频道，同步四端更新日志</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 兔狲轻写 TusunWriter · Foxlaoy Lab · <a href="./index.html">官网首页</a> · <a href="./privacy.html">隐私声明</a>
+    </footer>
+  </main>
+</body>
+</html>
