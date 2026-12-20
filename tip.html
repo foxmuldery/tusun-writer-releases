@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no, email=no, address=no" />
+  <title>随缘赞赏 — 兔狲轻写</title>
+  <meta name="description" content="《兔狲轻写》所有核心功能永久免费、不用会员、没有广告。本页面仅面向官网独立分发版本与网页访客提供自愿、自定金额的随缘赞赏入口。" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FCFBF8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://writer.bianjuziyuan.com/tip.html" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="兔狲轻写 TusunWriter" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://writer.bianjuziyuan.com/tip.html" />
+  <meta property="og:title" content="随缘赞赏 — 兔狲轻写" />
+  <meta property="og:description" content="写剧本，回归简单。所有核心功能永久免费，如果它陪你顺利写完了一场好戏，欢迎随缘支持后续原生打磨。" />
+  <meta property="og:image" content="https://writer.bianjuziyuan.com/og-card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="随缘赞赏 — 兔狲轻写" />
+  <meta name="twitter:description" content="写剧本，回归简单。所有核心功能永久免费，金额随心填写，纯粹随缘支持。" />
+  <meta name="twitter:image" content="https://writer.bianjuziyuan.com/og-card.jpg" />
+  <style>
+    :root {
+      --paper: #FCFBF8;
+      --plate: #F6F3EC;
+      --surface: #FFFFFF;
+      --ink: #1C1B19;
+      --ink-2: #5A544D;
+      --ink-3: #837C73;
+      --accent: #9A4230;
+      --accent-hover: #7F3424;
+      --accent-hairline: rgba(154, 66, 48, 0.42);
+      --cta-bg: #1C1B19;
+      --cta-bg-hover: #302D29;
+      --cta-ink: #FCFBF8;
+      --border: #E8E2D7;
+      --border-soft: rgba(28, 27, 25, 0.08);
+      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #0B0C0E;
+        --plate: #141517;
+        --surface: #181A1D;
+        --ink: #F3F2EE;
+        --ink-2: #A6AAB3;
+        --ink-3: #7A7F89;
+        --accent: #D97706;
+        --accent-hover: #F59E0B;
+        --accent-hairline: rgba(217, 119, 6, 0.48);
+        --cta-bg: #F3F2EE;
+        --cta-bg-hover: #FFFFFF;
+        --cta-ink: #0B0C0E;
+        --border: rgba(255, 255, 255, 0.11);
+        --border-soft: rgba(255, 255, 255, 0.07);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+    .skip-link {
+      position: fixed; top: -64px; left: 16px; z-index: 50;
+      padding: 8px 14px; background: var(--ink); color: var(--paper); font-size: 13px; text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+
+    body {
+      min-height: 100dvh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      padding:
+        calc(44px + env(safe-area-inset-top, 0px))
+        calc(24px + env(safe-area-inset-right, 0px))
+        calc(64px + env(safe-area-inset-bottom, 0px))
+        calc(24px + env(safe-area-inset-left, 0px));
+    }
+
+    main {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.2s ease;
+    }
+    .back:hover { color: var(--accent); }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+    }
+    .brand-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex: none;
+    }
+
+    .thanks-banner {
+      display: none;
+      margin-bottom: 28px;
+      padding: 16px 20px;
+      background: var(--plate);
+      border: 1px solid var(--accent-hairline);
+      font-size: 14px;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+    .thanks-banner.visible { display: block; }
+    .thanks-banner strong { font-weight: 500; color: var(--accent); margin-right: 6px; }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(26px, 5vw, 34px);
+      font-weight: 500;
+      line-height: 1.32;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      margin-bottom: 18px;
+      text-wrap: balance;
+    }
+
+    .lead {
+      font-size: 15px;
+      color: var(--ink-2);
+      line-height: 1.9;
+      margin-bottom: 34px;
+    }
+
+    .support-plate {
+      background: var(--plate);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--accent-hairline);
+      padding: 34px 28px 30px;
+      margin-bottom: 36px;
+    }
+
+    .plate-meta {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+      margin-bottom: 10px;
+    }
+
+    .plate-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+
+    .plate-sub {
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    .plate-sub strong {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .plate-sub code {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--ink);
+      padding: 0 3px;
+    }
+
+    .support-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 22px;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .support-cta:hover { background: var(--cta-bg-hover); }
+    .support-cta:active { transform: scale(0.985); }
+    .support-cta .arrow { transition: transform 0.2s ease; }
+    .support-cta:hover .arrow { transform: translateX(3px); }
+
+    .plate-footnote {
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+      line-height: 1.75;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .notes {
+      border-top: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+
+    .note-row {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 10px 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .note-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+    }
+
+    .note-text {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.8;
+    }
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      font-size: 12px;
+      color: var(--ink-3);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer a {
+      color: var(--ink-3);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .footer a:hover { color: var(--ink); }
+
+    @media (max-width: 560px) {
+      .topbar { margin-bottom: 32px; }
+      .support-plate { padding: 26px 20px 24px; }
+      .note-row { grid-template-columns: 1fr; gap: 4px; padding: 16px 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳至正文</a>
+  <main id="main-content" tabindex="-1">
+    <nav class="topbar" aria-label="页面导航">
+      <a class="back" href="./index.html">← 返回兔狲轻写官网</a>
+      <span class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>兔狲轻写</span>
+    </nav>
+
+    <div class="thanks-banner" id="thanksBanner" role="status" aria-live="polite">
+      <strong>多谢款待。</strong>谢谢你这杯咖啡，祝下一场戏写得顺手。
+    </div>
+
+    <p class="eyebrow">VOLUNTARY SUPPORT · 随缘赞赏</p>
+    <h1>如果它陪你写完了一场好戏</h1>
+    <p class="lead">
+      《兔狲轻写》原本是写给自己日常用的剧本编辑器，后来整理出来与同行分享。核心写作、语音写戏、双版式切换与无水印导出一直保持免费，也没有会员、广告或云端账号。若它刚好帮到你，欢迎随缘请一杯咖啡，支持后续继续打磨。
+    </p>
+
+    <section class="support-plate" aria-label="随缘赞赏入口">
+      <p class="plate-meta">PAY WHAT YOU WANT · 美元（USD）计价 · 最低 $1.00 起</p>
+      <h2 class="plate-title">金额由你自由填写</h2>
+      <p class="plate-sub">
+        结算页默认以<strong>美元（USD）</strong>计价，自定义填写金额时请注意换算（如填 <code>1</code> 为 1 美元，默认建议 <code>3</code> 为 3 美元，已含税无附加费）。支持支付宝按实时汇率折算人民币及银行卡付款。
+      </p>
+      <a
+        id="creemSupportCta"
+        class="support-cta"
+        href="https://www.creem.io/payment/prod_6CReFSOrjXKPWgAOi8lCEf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>前往随缘赞赏</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <p class="plate-footnote">由 Creem（foxlaoy lab）作为交易商户安全处理 · 一次性支付，不自动续费</p>
+    </section>
+
+    <section class="notes" aria-label="说明">
+      <div class="note-row">
+        <div class="note-label">永久免费</div>
+        <p class="note-text">赞赏完全自愿，不解锁任何隐藏功能，也不绑定账号或特权。是否赞赏，软件体验完全一致。</p>
+      </div>
+      <div class="note-row">
+        <div class="note-label">隐私边界</div>
+        <p class="note-text">所有剧本与笔记仍旧以纯本地 .md 明文保存在你的设备中，本页面不采集设备标识或稿件信息。</p>
+      </div>
+      <div class="note-row">
+        <div class="note-label">渠道说明</div>
+        <p class="note-text">本页仅面向官网独立分发版本（macOS / Android 官网版 / Windows）与网页访客。App Store 与 Google Play 商店版本均遵循对应商店规范，不包含外部赞赏跳转。</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 兔狲轻写 TusunWriter</span>
+      <div class="footer-links">
+        <a href="./index.html">官网首页</a>
+        <a href="./privacy.html">隐私声明</a>
+        <a href="https://t.me/foxlaoytool" target="_blank" rel="noopener noreferrer">更新频道</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('thanks') === '1') {
+          var banner = document.getElementById('thanksBanner');
+          if (banner) banner.classList.add('visible');
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
