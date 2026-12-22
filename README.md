@@ -15,7 +15,7 @@
 | --- | --- | --- | --- |
 | **macOS 公证版** | `v0.8.6` (Build 18) | [`appcast.xml`](./appcast.xml) / [`latest.json`](./latest.json) | Apple 公证 + Sparkle 2 EdDSA<br>`9aa72490afb96a305a3f6c44e27b06d4976cee06d4a36f34dd416786c73ee9a8` |
 | **Windows 安装版（x64）** | `v0.8.6` (Build 23) | [`latest-win.json`](./latest-win.json)（北京 TOS 主源 / 官网备用源） | HTTPS 白名单 + SHA-256<br>`17acf1277f69de29b181f1442459048847a6b18d65c1a4376cfe6278da220295` |
-| **iOS / iPadOS** | `v1.0` | App Store 官方审核分发 | [App Store](https://apps.apple.com/app/id6841892290)（100% 离线零网络请求） |
+| **iOS / iPadOS** | `v1.0.1` | App Store 官方审核分发 | [App Store](https://apps.apple.com/app/id6841892290)（100% 离线零网络请求） |
 | **Android 官网版（APK）** | `v1.0.0` (Build 4) | [`latest-android.json`](./latest-android.json) + [`.sig`](./latest-android.json.sig) | ECDSA P-256 验签 + 证书指纹<br>`24be2098efaccecf3e48def5c4a64de82548ae0063113270a9cad780e505b3af` |
 
 ---
