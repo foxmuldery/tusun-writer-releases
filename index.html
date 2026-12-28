@@ -1702,7 +1702,7 @@
               <span>免费下载 Mac 版</span>
               <span class="arrow" aria-hidden="true">→</span>
             </a>
-            <a id="heroWinDownload" href="https://foxlaoy-public-ota.tos-cn-beijing.volces.com/tusun-writer/ota/v0.8.6-b23/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.6-b23-Setup-x64.exe" class="hairline-cta">
+            <a id="heroWinDownload" href="https://foxlaoy-public-ota.tos-cn-beijing.volces.com/tusun-writer/ota/v0.8.7-b24/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.7-b24-Setup-x64.exe" class="hairline-cta">
               <span>免费下载 Windows 版</span>
               <span class="arrow" aria-hidden="true">→</span>
             </a>
@@ -1720,7 +1720,7 @@
                 <span>观看 1 分钟宣传片</span>
                 <span class="tabular" style="opacity:0.65">01:08</span>
               </a>
-              <a href="#workbench" class="hero-meta-link tabular" id="heroVersionMeta">Mac v0.8.7 · Win v0.8.6 · iOS v1.0.1 · Android v1.0.1</a>
+              <a href="#workbench" class="hero-meta-link tabular" id="heroVersionMeta">Mac / Win v0.8.7 · iOS v1.0.1 · Android v1.0.1</a>
             </div>
           </div>
         </div>
@@ -2036,11 +2036,11 @@
                 <span class="dl-arrow" aria-hidden="true">→</span>
               </a>
 
-              <a id="winDownloadRow" href="https://foxlaoy-public-ota.tos-cn-beijing.volces.com/tusun-writer/ota/v0.8.6-b23/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.6-b23-Setup-x64.exe" class="dl-row">
+              <a id="winDownloadRow" href="https://foxlaoy-public-ota.tos-cn-beijing.volces.com/tusun-writer/ota/v0.8.7-b24/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.7-b24-Setup-x64.exe" class="dl-row">
                 <div class="dl-main">
                   <span class="dl-name">Windows 安装版（x64）</span>
-                  <span class="ios-live-tag">v0.8.6 正式版</span>
-                  <span class="dl-spec tabular" id="winSpec">v0.8.6 Build 23 · Windows 10 / 11 x64 · 89.2 MB · 内置应用内更新 · 首次运行若遇 SmartScreen 请点「更多信息 → 仍要运行」</span>
+                  <span class="ios-live-tag">v0.8.7 正式版</span>
+                  <span class="dl-spec tabular" id="winSpec">v0.8.7 Build 24 · Windows 10 / 11 x64 · 89.2 MB · 内置应用内更新 · 首次运行若遇 SmartScreen 请点「更多信息 → 仍要运行」</span>
                 </div>
                 <span class="dl-arrow" aria-hidden="true">→</span>
               </a>
@@ -3148,7 +3148,7 @@
       var androidRow = document.getElementById('androidDownloadRow');
       var androidSpec = document.getElementById('androidSpec');
       var latestMacVer = 'v0.8.7';
-      var latestWinVer = 'v0.8.6';
+      var latestWinVer = 'v0.8.7';
       var latestAndroidVer = 'v1.0.1';
 
       function refreshHeroMeta() {
@@ -3228,7 +3228,7 @@
         .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (data) {
           if (!data) return;
-          var ver = data.version ? ('v' + String(data.version).replace(/^v/i, '')) : 'v0.8.6';
+          var ver = data.version ? ('v' + String(data.version).replace(/^v/i, '')) : 'v0.8.7';
           var build = data.build ? (' Build ' + data.build) : '';
           var url = data.url;
           var sizeMB = data.size_bytes

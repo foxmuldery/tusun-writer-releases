@@ -1,9 +1,13 @@
 {
-  "version": "0.8.6",
-  "build": 23,
-  "title": "兔狲轻写 v0.8.6",
-  "notes": "Windows Build 23：含应用内热更新（NSIS 安装版）。",
-  "url": "https://foxlaoy-public-ota.tos-cn-beijing.volces.com/tusun-writer/ota/v0.8.6-b23/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.6-b23-Setup-x64.exe",
-  "size_bytes": 93584107,
-  "sha256": "17acf1277f69de29b181f1442459048847a6b18d65c1a4376cfe6278da220295"
+  "version": "0.8.7",
+  "build": 24,
+  "title": "兔狲轻写 v0.8.7",
+  "notes": "保存前检查原件是否已被其他程序修改，写入后再次核对。导出时避免覆盖原稿，并提醒检查行内 // 备注。PDF 和 Word 导出减少角色名或语气提示在段落中间跨页的情况。",
+  "url": "https://foxlaoy-public-ota.tos-cn-beijing.volces.com/tusun-writer/ota/v0.8.7-b24/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.7-b24-Setup-x64.exe",
+  "size_bytes": 93573422,
+  "sha256": "e41c0f7baf9c0fc1bc6a29fa4ee4ded667c223a5f7630353b478f589fb13aeb1",
+  "notesI18n": {
+    "zh-Hans": "保存前检查原件是否已被其他程序修改，写入后再次核对。导出时避免覆盖原稿，并提醒检查行内 // 备注。PDF 和 Word 导出减少角色名或语气提示在段落中间跨页的情况。",
+    "en": "Saving now checks for external changes and verifies the file after writing. Export protects the original, flags inline // notes and reduces page breaks within character names and parentheticals in PDF and Word."
+  }
 }

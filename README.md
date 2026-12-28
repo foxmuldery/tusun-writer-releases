@@ -14,7 +14,7 @@
 | 平台 | 版本 | 更新清单 | 校验方式与 SHA-256 |
 | --- | --- | --- | --- |
 | **macOS 公证版** | `v0.8.7` (Build 19) | [`appcast.xml`](./appcast.xml) / [`latest.json`](./latest.json) | Apple 公证 + Sparkle 2 EdDSA<br>`1fc9f104c31a192ad0e5ea0cc26ea1a8c3afee199fe9c91d3f4a38aa8ffed5e4` |
-| **Windows 安装版（x64）** | `v0.8.6` (Build 23) | [`latest-win.json`](./latest-win.json)（北京 TOS 主源 / 官网备用源） | HTTPS 白名单 + SHA-256<br>`17acf1277f69de29b181f1442459048847a6b18d65c1a4376cfe6278da220295` |
+| **Windows 安装版（x64）** | `v0.8.7` (Build 24) | [`latest-win.json`](./latest-win.json)（北京 TOS 主源 / 官网备用源） | HTTPS 白名单 + SHA-256<br>`e41c0f7baf9c0fc1bc6a29fa4ee4ded667c223a5f7630353b478f589fb13aeb1` |
 | **iOS / iPadOS** | `v1.0.1` | App Store 官方审核分发 | [App Store](https://apps.apple.com/app/id6841892290)（100% 离线零网络请求） |
 | **Android 官网版（APK）** | `v1.0.1` (Build 5) | [`latest-android.json`](./latest-android.json) + [`.sig`](./latest-android.json.sig) | ECDSA P-256 验签 + 证书指纹<br>`31f86abcfbf4ab80049e12c5b6241ea3e200ff805c4c114429bcd73087216be1` |
 
@@ -47,3 +47,4 @@
 
 - **macOS 0.8.7（19）** 导出前会提醒你检查可能随正文交付的行内 // 备注。笔记模式的预览与导出内容保持一致。PDF 分页时尽量把角色名、语气提示和首行对白放在同一页。Word 导出减少角色名和语气提示被拆页的情况。
 - **Android 1.0.1（5）** 重新打开文稿时记住光标和滚动位置，长剧本跳场更准确。编辑外部文稿会保留本机恢复副本，保存前后核对原件。导出前提醒检查行内 // 备注，改善 PDF 长段落和对白分页。口述需要 Android 12 或更高版本及可用的设备端识别服务，否则请使用键盘。
+- **Windows 0.8.7（24）** 保存前检查原件是否已被其他程序修改，写入后再次核对。导出时避免覆盖原稿，并提醒检查行内 // 备注。PDF 和 Word 导出减少角色名或语气提示在段落中间跨页的情况。

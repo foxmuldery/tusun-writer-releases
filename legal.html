@@ -216,6 +216,7 @@
     <section id="releases">
       <h2>3. 更新日志与发布校验</h2>
       <p><strong>2026 年 12 月 28 日 · Mac 0.8.7</strong><br />导出前会提醒你检查可能随正文交付的行内 // 备注。笔记模式的预览与导出内容保持一致。PDF 分页时尽量把角色名、语气提示和首行对白放在同一页。Word 导出减少角色名和语气提示被拆页的情况。</p>
+      <p><strong>Windows 0.8.7（Build 24）</strong><br />保存前检查原件是否已被其他程序修改，写入后再次核对。导出时避免覆盖原稿，并提醒检查行内 // 备注。PDF 和 Word 导出减少角色名或语气提示在段落中间跨页的情况。</p>
       <p><strong>Android 1.0.1</strong><br />重新打开文稿时记住光标和滚动位置，长剧本跳场更准确。编辑外部文稿会保留本机恢复副本，保存前后核对原件。导出前提醒检查行内 // 备注，改善 PDF 长段落和对白分页。口述需要 Android 12 或更高版本及可用的设备端识别服务，否则请使用键盘。</p>
       <p>所有官网独立分发版本均提供公开只读更新清单与完整性校验。你也可以在公开仓库 <a href="https://github.com/foxmuldery/tusun-writer-releases" target="_blank" rel="noopener noreferrer">foxmuldery/tusun-writer-releases</a> 查看历史发布文件。</p>
       <div class="table-wrap">
@@ -237,9 +238,9 @@
             </tr>
             <tr>
               <td><strong>Windows 安装版（x64）</strong></td>
-              <td>v0.8.6<br />Build 23</td>
+              <td>v0.8.7<br />Build 24</td>
               <td>火山引擎北京对象存储主源 + 官网备用源（<a href="./latest-win.json">latest-win.json</a>）；应用内 HTTPS 白名单与 SHA-256 校验</td>
-              <td><code>兔狲轻写-0.8.6-b23-Setup-x64.exe</code><span class="sha">17acf1277f69de29b181f1442459048847a6b18d65c1a4376cfe6278da220295</span></td>
+              <td><code>兔狲轻写-0.8.7-b24-Setup-x64.exe</code><span class="sha">e41c0f7baf9c0fc1bc6a29fa4ee4ded667c223a5f7630353b478f589fb13aeb1</span></td>
             </tr>
             <tr>
               <td><strong>iPhone / iPad</strong></td>
@@ -260,7 +261,7 @@
 shasum -a 256 兔狲轻写-0.8.7-b19-macOS.zip
 
 # Windows PowerShell 本机核验 SHA-256
-Get-FileHash -Algorithm SHA256 .\兔狲轻写-0.8.6-b23-Setup-x64.exe</div>
+Get-FileHash -Algorithm SHA256 .\兔狲轻写-0.8.7-b24-Setup-x64.exe</div>
     </section>
 
     <section id="opensource">
