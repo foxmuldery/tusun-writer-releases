@@ -1,9 +1,13 @@
 {
-  "version": "0.8.6",
-  "build": 18,
-  "title": "兔狲轻写 v0.8.6",
-  "notes": "长剧本编辑时，减少中式排版和场次索引的重复计算。\n修复双页选字时可能出现的闪退。切换工具栏后，输入仍留在原来选中的位置，左右页都能带动连续滚动。\n听写中的文字先显示在语音栏。手动输入或恢复旧稿时，未定稿的内容不会覆盖正文。\n修复复杂场号读回不完整的问题，支持从访达和文稿列表打开 Fountain 文件。",
-  "url": "https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.6-b18-macOS.zip",
-  "size_bytes": 4853288,
-  "sha256": "9aa72490afb96a305a3f6c44e27b06d4976cee06d4a36f34dd416786c73ee9a8"
+  "version": "0.8.7",
+  "build": 19,
+  "title": "兔狲轻写 v0.8.7",
+  "notes": "导出前会提醒你检查可能随正文交付的行内 // 备注。笔记模式的预览与导出内容保持一致。PDF 分页时尽量把角色名、语气提示和首行对白放在同一页。Word 导出减少角色名和语气提示被拆页的情况。",
+  "url": "https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.7-b19-macOS.zip",
+  "size_bytes": 4861369,
+  "sha256": "1fc9f104c31a192ad0e5ea0cc26ea1a8c3afee199fe9c91d3f4a38aa8ffed5e4",
+  "notesI18n": {
+    "en": "Before exporting, review inline // notes that may appear in the final document. Notes mode now previews the content you will export. PDF export tries to keep character names and parentheticals with the first line of dialogue. Word export reduces page breaks within character names and parentheticals.",
+    "zh-Hans": "导出前会提醒你检查可能随正文交付的行内 // 备注。笔记模式的预览与导出内容保持一致。PDF 分页时尽量把角色名、语气提示和首行对白放在同一页。Word 导出减少角色名和语气提示被拆页的情况。"
+  }
 }

@@ -55,10 +55,10 @@
         "applicationCategory": "UtilitiesApplication",
         "applicationSubCategory": "Screenwriting Software",
         "operatingSystem": "macOS 13.0+, Windows 10/11 (x64), iOS 16.0+, iPadOS 16.0+, Android 8.0+",
-        "softwareVersion": "0.8.6",
+        "softwareVersion": "0.8.7",
         "inLanguage": "zh-CN",
         "url": "https://writer.bianjuziyuan.com/",
-        "downloadUrl": "https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.6-b18-macOS.zip",
+        "downloadUrl": "https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.7-b19-macOS.zip",
         "image": "https://writer.bianjuziyuan.com/og-card.jpg",
         "screenshot": "https://writer.bianjuziyuan.com/og-card.jpg",
         "isAccessibleForFree": true,
@@ -1710,7 +1710,7 @@
               <span>App Store（iPhone / iPad）</span>
               <span class="arrow" aria-hidden="true">→</span>
             </a>
-            <a id="heroAndroidDownload" href="https://writer.bianjuziyuan.com/tusun-writer-android-1.0.0-b4.apk" class="hairline-cta hairline-cta--android">
+            <a id="heroAndroidDownload" href="https://writer.bianjuziyuan.com/tusun-writer-android-1.0.1-b5.apk" class="hairline-cta hairline-cta--android">
               <span>免费下载 Android 版</span>
               <span class="arrow" aria-hidden="true">→</span>
             </a>
@@ -1720,7 +1720,7 @@
                 <span>观看 1 分钟宣传片</span>
                 <span class="tabular" style="opacity:0.65">01:08</span>
               </a>
-              <a href="#workbench" class="hero-meta-link tabular" id="heroVersionMeta">Mac / Win v0.8.6 · iOS v1.0.1 · Android v1.0.0</a>
+              <a href="#workbench" class="hero-meta-link tabular" id="heroVersionMeta">Mac v0.8.7 · Win v0.8.6 · iOS v1.0.1 · Android v1.0.1</a>
             </div>
           </div>
         </div>
@@ -2028,10 +2028,10 @@
             </div>
 
             <div class="plate-right">
-              <a id="macDownloadRow" href="https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.6-b18-macOS.zip" class="dl-row">
+              <a id="macDownloadRow" href="https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.7-b19-macOS.zip" class="dl-row">
                 <div class="dl-main">
                   <span class="dl-name">Mac 公证版</span>
-                  <span class="dl-spec tabular" id="macSpec">v0.8.6 · Apple Silicon &amp; Intel · macOS 13.0+ · 解压即用 · 4.6 MB</span>
+                  <span class="dl-spec tabular" id="macSpec">v0.8.7 Build 19 · Apple Silicon &amp; Intel · macOS 13.0+ · 解压即用 · 4.6 MB</span>
                 </div>
                 <span class="dl-arrow" aria-hidden="true">→</span>
               </a>
@@ -2054,11 +2054,11 @@
                 <span class="dl-arrow" aria-hidden="true">→</span>
               </a>
 
-              <a id="androidDownloadRow" href="https://writer.bianjuziyuan.com/tusun-writer-android-1.0.0-b4.apk" class="dl-row">
+              <a id="androidDownloadRow" href="https://writer.bianjuziyuan.com/tusun-writer-android-1.0.1-b5.apk" class="dl-row">
                 <div class="dl-main">
                   <span class="dl-name">Android 官网版（APK）</span>
-                  <span class="ios-live-tag">v1.0.0 正式版</span>
-                  <span class="dl-spec tabular" id="androidSpec">v1.0.0 Build 4 · Android 8.0+ · 10.6 MB · 内置签名校验应用内更新</span>
+                  <span class="ios-live-tag">v1.0.1 正式版</span>
+                  <span class="dl-spec tabular" id="androidSpec">v1.0.1 Build 5 · Android 8.0+ · 口述需 Android 12+ 和端侧识别服务 · 10.6 MB · 内置签名校验应用内更新</span>
                 </div>
                 <span class="dl-arrow" aria-hidden="true">→</span>
               </a>
@@ -2096,7 +2096,7 @@
       <div class="footer-links">
         <a href="./legal.html">版权与开源合规</a>
         <a href="./privacy.html">隐私声明</a>
-        <a href="./legal.html#releases">发布校验</a>
+        <a href="./legal.html#releases">更新日志与校验</a>
         <a href="./appcast.xml">Sparkle 更新源</a>
         <a href="./latest-win.json">Windows 更新清单</a>
         <a href="./latest-android.json">Android 更新清单</a>
@@ -3006,7 +3006,7 @@
       var closeWxGuideBtn = document.getElementById('closeWxGuideModal');
       var wxCopyUrlBtn = document.getElementById('wxCopyUrlBtn');
       var wxCopyStatus = document.getElementById('wxCopyStatus');
-      var pendingDownloadHref = 'https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.6-b18-macOS.zip';
+      var pendingDownloadHref = 'https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.7-b19-macOS.zip';
       var pendingDownloadPlatform = 'mac';
 
       if (closeWxGuideBtn) {
@@ -3147,9 +3147,9 @@
       var winSpec = document.getElementById('winSpec');
       var androidRow = document.getElementById('androidDownloadRow');
       var androidSpec = document.getElementById('androidSpec');
-      var latestMacVer = 'v0.8.6';
+      var latestMacVer = 'v0.8.7';
       var latestWinVer = 'v0.8.6';
-      var latestAndroidVer = 'v1.0.0';
+      var latestAndroidVer = 'v1.0.1';
 
       function refreshHeroMeta() {
         if (!heroVerMeta) return;
@@ -3205,7 +3205,7 @@
         .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (data) {
           if (!data) return;
-          var ver = data.version ? ('v' + String(data.version).replace(/^v/i, '')) : 'v0.8.6';
+          var ver = data.version ? ('v' + String(data.version).replace(/^v/i, '')) : 'v0.8.7';
           var build = data.build ? (' Build ' + data.build) : '';
 
           var url = data.download_url || data.url || (data.mac && data.mac.url);
@@ -3251,7 +3251,7 @@
         .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (data) {
           if (!data) return;
-          var ver = data.versionName ? ('v' + String(data.versionName).replace(/^v/i, '')) : 'v1.0.0';
+          var ver = data.versionName ? ('v' + String(data.versionName).replace(/^v/i, '')) : 'v1.0.1';
           var build = data.versionCode ? (' Build ' + data.versionCode) : '';
           var url = data.apkUrl;
           var sizeMB = data.apkSizeBytes
@@ -3265,7 +3265,7 @@
           latestAndroidVer = ver;
           refreshHeroMeta();
           if (androidSpec) {
-            androidSpec.textContent = ver + build + ' · Android 8.0+ · ' + sizeMB + ' · 内置签名校验应用内更新';
+            androidSpec.textContent = ver + build + ' · Android 8.0+ · 口述需 Android 12+ 和端侧识别服务 · ' + sizeMB + ' · 内置签名校验应用内更新';
           }
         })
         .catch(function () {});

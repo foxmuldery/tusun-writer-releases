@@ -6,14 +6,15 @@
     <description>兔狲轻写（TusunWriter）macOS 应用内自动更新源</description>
     <language>zh-CN</language>
     <item>
-      <title>兔狲轻写 v0.8.6 (Build 18)</title>
+      <title>兔狲轻写 v0.8.7 (Build 19)</title>
       <link>https://writer.bianjuziyuan.com/</link>
-      <sparkle:version>18</sparkle:version>
-      <sparkle:shortVersionString>0.8.6</sparkle:shortVersionString>
+      <sparkle:version>19</sparkle:version>
+      <sparkle:shortVersionString>0.8.7</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <pubDate>Tue, 15 Dec 2026 15:22:32 GMT</pubDate>
-      <description><![CDATA[<h3>兔狲轻写 v0.8.6（Build 18）</h3><ul><li>长剧本编辑时，减少中式排版和场次索引的重复计算。</li><li>修复双页选字时可能出现的闪退。切换工具栏后，输入仍留在原来选中的位置，左右页都能带动连续滚动。</li><li>听写中的文字先显示在语音栏。手动输入或恢复旧稿时，未定稿的内容不会覆盖正文。</li><li>修复复杂场号读回不完整的问题，支持从访达和文稿列表打开 Fountain 文件。</li></ul>]]></description>
-      <enclosure url="https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.6-b18-macOS.zip" length="4853288" type="application/octet-stream" sparkle:edSignature="Cc5EMCnSV/ygOFQG5WjTYtwZJepBZ9i9vU819KJZQnrqPx282AaW5fR6KGTNYNYAabb1BPtd2euHSSEMRHJaDA==" />
+      <pubDate>Mon, 28 Dec 2026 08:51:12 GMT</pubDate>
+      <description xml:lang="en"><![CDATA[<h3>TusunWriter v0.8.7 (Build 19)</h3><ul><li>Before exporting, review inline // notes that may appear in the final document. Notes mode now previews the content you will export. PDF export tries to keep character names and parentheticals with the first line of dialogue. Word export reduces page breaks within character names and parentheticals.</li></ul>]]></description>
+      <description xml:lang="zh-Hans"><![CDATA[<h3>TusunWriter v0.8.7 (Build 19)</h3><ul><li>导出前会提醒你检查可能随正文交付的行内 // 备注。笔记模式的预览与导出内容保持一致。PDF 分页时尽量把角色名、语气提示和首行对白放在同一页。Word 导出减少角色名和语气提示被拆页的情况。</li></ul>]]></description>
+      <enclosure url="https://writer.bianjuziyuan.com/%E5%85%94%E7%8B%B2%E8%BD%BB%E5%86%99-0.8.7-b19-macOS.zip" length="4861369" type="application/octet-stream" sparkle:edSignature="8kL/uXUy4beg34niRKMx9aW+yd3XOF3oHqx2MDp2JFesr7gGVT9D4yIsegDESJ6tUMkT9RxFuRwB97wmnht0AA==" />
     </item>
   </channel>
 </rss>

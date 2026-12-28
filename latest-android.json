@@ -3,17 +3,21 @@
   "schemaVersion": 1,
   "channel": "direct",
   "applicationId": "com.tusun.writer",
-  "versionName": "1.0.0",
-  "versionCode": 4,
+  "versionName": "1.0.1",
+  "versionCode": 5,
   "minSdk": 26,
-  "releaseDate": "2026-12-17",
-  "notes": "兔狲轻写 Android 1.0.0 正式版：原生中式剧本排版、离线写作、本地语音口述与官网版应用内热更新。",
-  "apkUrl": "https://writer.bianjuziyuan.com/tusun-writer-android-1.0.0-b4.apk",
+  "releaseDate": "2026-12-28",
+  "notes": "重新打开文稿时记住光标和滚动位置，长剧本跳场更准确。编辑外部文稿会保留本机恢复副本，保存前后核对原件。导出前提醒检查行内 // 备注，改善 PDF 长段落和对白分页。口述需要 Android 12 或更高版本及可用的设备端识别服务，否则请使用键盘。",
+  "apkUrl": "https://writer.bianjuziyuan.com/tusun-writer-android-1.0.1-b5.apk",
   "apkMirrorUrls": [
-    "https://github.com/foxmuldery/tusun-writer-releases/raw/main/tusun-writer-android-1.0.0-b4.apk"
+    "https://github.com/foxmuldery/tusun-writer-releases/raw/main/tusun-writer-android-1.0.1-b5.apk"
   ],
-  "apkSizeBytes": 11100906,
-  "apkSha256": "24be2098efaccecf3e48def5c4a64de82548ae0063113270a9cad780e505b3af",
+  "apkSizeBytes": 11117294,
+  "apkSha256": "31f86abcfbf4ab80049e12c5b6241ea3e200ff805c4c114429bcd73087216be1",
   "signerSha256": "877c996b6629bd1d267a88abca62ce3d035ebadeff8716307cd3f2ee48d81cdb",
-  "mandatory": false
+  "mandatory": false,
+  "notesI18n": {
+    "en": "Resume at your previous cursor and scroll position and jump to scenes more accurately. External files get a local recovery copy and checks before and after saving. Export flags inline // notes and improves PDF pagination for long paragraphs and dialogue. Dictation requires Android 12 or later and on-device recognition. Otherwise, use the keyboard.",
+    "zh-Hans": "重新打开文稿时记住光标和滚动位置，长剧本跳场更准确。编辑外部文稿会保留本机恢复副本，保存前后核对原件。导出前提醒检查行内 // 备注，改善 PDF 长段落和对白分页。口述需要 Android 12 或更高版本及可用的设备端识别服务，否则请使用键盘。"
+  }
 }

@@ -191,7 +191,7 @@
     </div>
 
     <h1>版权、版本发布与开源合规</h1>
-    <div class="updated">更新日期：2026 年 12 月 20 日 · 适用平台：macOS / Windows / iOS / iPadOS / Android</div>
+    <div class="updated">更新日期：2026 年 12 月 28 日 · 适用平台：macOS / Windows / iOS / iPadOS / Android</div>
 
     <section id="copyright">
       <h2>1. 软件版权与创作归属</h2>
@@ -214,7 +214,9 @@
     </section>
 
     <section id="releases">
-      <h2>3. 官方发布渠道、更新清单与 SHA-256 校验</h2>
+      <h2>3. 更新日志与发布校验</h2>
+      <p><strong>2026 年 12 月 28 日 · Mac 0.8.7</strong><br />导出前会提醒你检查可能随正文交付的行内 // 备注。笔记模式的预览与导出内容保持一致。PDF 分页时尽量把角色名、语气提示和首行对白放在同一页。Word 导出减少角色名和语气提示被拆页的情况。</p>
+      <p><strong>Android 1.0.1</strong><br />重新打开文稿时记住光标和滚动位置，长剧本跳场更准确。编辑外部文稿会保留本机恢复副本，保存前后核对原件。导出前提醒检查行内 // 备注，改善 PDF 长段落和对白分页。口述需要 Android 12 或更高版本及可用的设备端识别服务，否则请使用键盘。</p>
       <p>所有官网独立分发版本均提供公开只读更新清单与完整性校验。你也可以在公开仓库 <a href="https://github.com/foxmuldery/tusun-writer-releases" target="_blank" rel="noopener noreferrer">foxmuldery/tusun-writer-releases</a> 查看历史发布文件。</p>
       <div class="table-wrap">
         <table>
@@ -229,9 +231,9 @@
           <tbody>
             <tr>
               <td><strong>macOS 公证版</strong></td>
-              <td>v0.8.6<br />Build 18</td>
+              <td>v0.8.7<br />Build 19</td>
               <td>Apple 开发者签名与公证；Sparkle 2 EdDSA 验签更新（<a href="./appcast.xml">appcast.xml</a> · <a href="./latest.json">latest.json</a>）</td>
-              <td><code>兔狲轻写-0.8.6-b18-macOS.zip</code><span class="sha">9aa72490afb96a305a3f6c44e27b06d4976cee06d4a36f34dd416786c73ee9a8</span></td>
+              <td><code>兔狲轻写-0.8.7-b19-macOS.zip</code><span class="sha">1fc9f104c31a192ad0e5ea0cc26ea1a8c3afee199fe9c91d3f4a38aa8ffed5e4</span></td>
             </tr>
             <tr>
               <td><strong>Windows 安装版（x64）</strong></td>
@@ -247,15 +249,15 @@
             </tr>
             <tr>
               <td><strong>Android 官网版（APK）</strong></td>
-              <td>v1.0.0<br />Build 4</td>
+              <td>v1.0.1<br />Build 5</td>
               <td>官网清单与 ECDSA P-256 签名校验（<a href="./latest-android.json">latest-android.json</a> · <a href="./latest-android.json.sig">.sig</a>）及签名证书指纹核验</td>
-              <td><code>tusun-writer-android-1.0.0-b4.apk</code><span class="sha">24be2098efaccecf3e48def5c4a64de82548ae0063113270a9cad780e505b3af</span></td>
+              <td><code>tusun-writer-android-1.0.1-b5.apk</code><span class="sha">31f86abcfbf4ab80049e12c5b6241ea3e200ff805c4c114429bcd73087216be1</span></td>
             </tr>
           </tbody>
         </table>
       </div>
       <div class="code-block"># macOS / Linux 本机核验 SHA-256
-shasum -a 256 兔狲轻写-0.8.6-b18-macOS.zip
+shasum -a 256 兔狲轻写-0.8.7-b19-macOS.zip
 
 # Windows PowerShell 本机核验 SHA-256
 Get-FileHash -Algorithm SHA256 .\兔狲轻写-0.8.6-b23-Setup-x64.exe</div>
