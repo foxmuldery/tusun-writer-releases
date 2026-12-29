@@ -101,7 +101,7 @@
       <h2>4. 联网行为边界（区分商店版与官网独立分发版）</h2>
       <ul>
         <li><strong>iOS / iPadOS 版（App Store）</strong>：完全不发起任何自有网络请求，100% 离线运行。</li>
-        <li><strong>Android 版（Google Play）</strong>：未声明网络访问权限（<code>INTERNET</code>）与安装权限，完全不发起任何网络请求，100% 离线运行。</li>
+        <li><strong>Android 纯离线商店构建（暂未公开上架 Google Play）</strong>：未声明网络访问权限（<code>INTERNET</code>）与安装权限，完全不发起任何网络请求，100% 离线运行。</li>
         <li><strong>Android 官网独立分发版（Direct APK）</strong>：仅在你手动点击「检查更新」或按设定周期检查新版本时，通过固定 HTTPS 白名单拉取经 ECDSA P-256 签名校验的公开只读更新清单（<code>latest-android.json</code> / <code>.sig</code>），并在你确认下载后核验完整安装包 SHA-256 与官方签名证书指纹；不携带任何设备唯一标识符、稿件数据或本地路径。</li>
         <li><strong>macOS 官网独立分发版</strong>：内置 Sparkle 2 更新组件，会在启动后按设定周期或在你手动点击「检查更新」时，向公开只读更新清单（<code>appcast.xml</code>）查询新版本信息，不携带任何设备唯一标识符或稿件数据；另外，仅当你主动切换并下载本机 Whisper 离线语音模型时，才会从公开模型仓库拉取模型文件至本机目录，下载完成后推理全程离线。</li>
         <li><strong>Windows 官网独立分发版</strong>：仅在你手动点击「检查更新」时，通过固定 HTTPS 白名单向公开只读更新清单（<code>latest-win.json</code>，火山引擎北京对象存储主源 / 官网备用源）查询新版本信息，下载安装包后在本地核验文件大小与完整 SHA-256 哈希，不携带任何设备唯一标识符、稿件数据或本地路径；另外，仅当你主动在设置中下载本机 Whisper 离线语音模型时，才会从公开模型仓库拉取模型文件，下载完成后推理全程离线。</li>
