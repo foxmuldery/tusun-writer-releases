@@ -22,7 +22,7 @@
 
 ## 二、版权、字体与开源合规摘要
 
-- **版权归属**：© 2026 兔狲轻写团队（Foxlaoy Lab），保留所有权利。用户使用本软件创作的全部剧本、大纲与笔记，著作权 **100% 归用户本人所有**。
+- **版权归属**：© 2026 兔狲轻写团队（哈气造物 · HissCraft），保留所有权利。用户使用本软件创作的全部剧本、大纲与笔记，著作权 **100% 归用户本人所有**。
 - **零商业字体捆绑**：全平台不内置、不再分发任何第三方商业字体，全部调用操作系统预装字体。
 - **第三方开源组件致谢**：
   - **macOS**：Sparkle (MIT)、WhisperKit (MIT)、swift-transformers / swift-jinja / swift-argument-parser / swift-collections / swift-crypto / swift-asn1 (Apache 2.0)、yyjson (MIT)、OpenAI Whisper 模型 (MIT，按需本地下载)
@@ -38,9 +38,9 @@
 
 ## 三、意见反馈与联系
 
-- **反馈邮箱**：`foxlaoylab@gmail.com`（遇到导出或异常问题时，可附带应用内导出的脱敏诊断日志；日志不含剧本正文或文件名）
+- **反馈邮箱**：`support@hisscraft.com`（遇到导出或异常问题时，可附带应用内导出的脱敏诊断日志；日志不含剧本正文或文件名）
 - **问题追踪与功能建议**：[GitHub Issues](https://github.com/foxmuldery/tusun-writer-releases/issues)
-- **更新日志频道**：[Telegram `t.me/foxlaoytool`](https://t.me/foxlaoytool)
+- **出品工作室**：[哈气造物 · HissCraft](https://hisscraft.com/)
 
 
 ## 2026-12-28 更新日志
